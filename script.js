@@ -1,5 +1,3 @@
-import * as THREE from 'three';
-
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 $('#year').textContent=new Date().getFullYear();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,10 +9,30 @@ $$('.reveal').forEach((el,i)=>{el.style.setProperty('--reveal-delay',`${Math.min
 
 // Mobile menu and active section tracking.
 const menu=$('.menu-button'), nav=$('.nav');
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});
-$$('.nav a,.header-cta').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}));
+const setMenu=open=>{menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');nav.classList.toggle('open',open)};
+menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+$$('.nav a,.header-cta').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.target.closest('.nav,.menu-button'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
+matchMedia('(min-width: 701px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+// Logo: always returns to the very top and keeps the address bar clean.
+$$('.wordmark').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setMenu(false);scrollTo({top:0,behavior:reduced?'auto':'smooth'});history.replaceState(null,'',location.pathname+location.search)}));
 const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){$$('.nav a').forEach(a=>a.classList.toggle('current',a.hash===`#${e.target.id}`))}}),{rootMargin:'-35% 0px -55% 0px'});
 $$('main section[id]').forEach(s=>navObserver.observe(s));
+
+
+// Light / dark theme: light by default, the visitor's choice is remembered.
+const root=document.documentElement, themeBtn=$('.theme-toggle'), themeMeta=$('meta[name="theme-color"]');
+const store={get(){try{return localStorage.getItem('mfy-theme')}catch{return null}},set(v){try{localStorage.setItem('mfy-theme',v)}catch{}}};
+const applyTheme=(t,save)=>{
+  root.dataset.theme=t;
+  if(themeMeta)themeMeta.content=t==='dark'?'#0e1410':'#e9e3d6';
+  themeBtn.setAttribute('aria-checked',String(t==='dark'));
+  if(save)store.set(t);
+  window.dispatchEvent(new CustomEvent('themechange',{detail:t}));
+};
+applyTheme(root.dataset.theme==='dark'?'dark':'light',false);
+themeBtn.addEventListener('click',()=>applyTheme(root.dataset.theme==='dark'?'light':'dark',true));
 
 // A quiet reading-progress line adds a little motion without getting in the way.
 const progress=document.createElement('div');progress.className='scroll-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
@@ -22,7 +40,6 @@ let progressQueued=false;
 const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?scrollY/max:0})`;progressQueued=false};
 addEventListener('scroll',()=>{if(!progressQueued){requestAnimationFrame(updateProgress);progressQueued=true}},{passive:true});
 updateProgress();
-menu.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.setAttribute('aria-expanded','false');nav.classList.remove('open');menu.focus()}});
 
 // Cursor halo and magnetic CTA.
 const halo=$('.pointer-halo');
@@ -45,41 +62,71 @@ if(matchMedia('(pointer:fine)').matches&&ring&&dot){
   const tick=()=>{
     if(reduced){rx=tx;ry=ty;vx=vy=0}else{vx+=(tx-rx)*K;vy+=(ty-ry)*K;vx*=DAMP;vy*=DAMP;rx+=vx;ry+=vy}
     const speed=Math.hypot(vx,vy), stretch=Math.min(speed*.025,.55), angle=Math.atan2(vy,vx)*180/Math.PI;
-    const target=down?.7:hover?1.7:1; scale+=(target-scale)*.18;
+    const target=down?.7:1; scale+=(target-scale)*.18; // pressed shrinks; hovering links no longer enlarges the ring
     ring.style.transform=`translate(${rx}px,${ry}px) rotate(${angle}deg) scale(${scale*(1+stretch)},${scale*(1-stretch*.55)})`;
     requestAnimationFrame(tick)};
   tick();
 }
 
-// Honest contact flow: prepare an email draft rather than pretending to send/store data.
-$('#contact-form').addEventListener('submit',e=>{
-  e.preventDefault();const d=new FormData(e.currentTarget);
+// Honest contact flow: validate, then prepare an email draft (nothing is sent or stored by the site).
+const CONTACT_EMAIL='sbhattar688@gmail.com';
+const form=$('#contact-form'), status=$('#form-status');
+const fields={name:$('#f-name'),email:$('#f-email'),project:$('#f-project')};
+const messages={
+  name:v=>v.length<2?'Please tell us your name.':'',
+  email:v=>!v?'Please add your email so we can reply.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'That email doesn\u2019t look right. Try something like name@example.com.':'',
+  project:v=>!v?'Please choose what you\u2019d like to make.':''
+};
+const setError=(key,msg)=>{const el=fields[key],out=$('#err-'+key);out.textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');el.closest('label').classList.toggle('has-error',!!msg)};
+const showStatus=(type,html)=>{status.hidden=false;status.className='form-status is-'+type;status.innerHTML=html};
+Object.entries(fields).forEach(([key,el])=>{
+  el.addEventListener('blur',()=>setError(key,messages[key](el.value.trim())));
+  el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid')==='true')setError(key,messages[key](el.value.trim()))});
+});
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new FormData(form);
   const name=String(d.get('name')||'').trim(),email=String(d.get('email')||'').trim(),project=String(d.get('project')||'').trim(),details=String(d.get('details')||'').trim();
-  const subject=encodeURIComponent(`MakeForYou project enquiry — ${project}`);
-  const body=encodeURIComponent(`Hi MakeForYou,\\n\\nI'm ${name} (${email}).\\nProject: ${project}\\n\\nA little about the idea:\\n${details||'I would love to discuss a project.'}\\n\\nSent from the MakeForYou website.`);
-  $('#form-status').textContent='Opening your email app with your enquiry…';
-  location.href=`mailto:hello@makeforyou.studio?subject=${subject}&body=${body}`;
+  const values={name,email,project};
+  const bad=Object.keys(fields).filter(k=>{const m=messages[k](values[k]);setError(k,m);return m});
+  if(bad.length){
+    showStatus('error','<strong>Almost there.</strong> Please fix the highlighted '+(bad.length>1?'fields':'field')+' and try again.');
+    fields[bad[0]].focus();return;
+  }
+  const subjectText=`MakeForYou project enquiry: ${project}`;
+  const bodyText=`Hi MakeForYou,\n\nI'm ${name} (${email}).\nProject: ${project}\n\nA little about the idea:\n${details||'I would love to discuss a project.'}\n\nSent from the MakeForYou website.`;
+  const mailto=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+  showStatus('success',`<strong>Thank you, ${esc(name)}!</strong> Your email app should open with your message ready to send. Nothing happened? <button type="button" class="status-link" data-copy>Copy the message</button> or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`);
+  status.focus({preventScroll:true});
+  location.href=mailto.length>1900?`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectText)}`:mailto;
+  status.querySelector('[data-copy]').addEventListener('click',async ev=>{
+    const btn=ev.currentTarget;
+    try{await navigator.clipboard.writeText(`To: ${CONTACT_EMAIL}\nSubject: ${subjectText}\n\n${bodyText}`);btn.textContent='Copied \u2713'}
+    catch{showStatus('error',`We couldn\u2019t copy automatically. Please email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> directly.`)}
+  });
 });
 
-// Full-page ambient 3D: floating organic forms, not a tiny hero sculpture.
+// Full-page ambient 3D: floating organic forms. Loaded last and defensively, so the rest of the site works even if it can't load.
+(async()=>{
 const ambient=$('#ambient-scene');
-let renderer,scene,camera,world,animationId;
+let renderer,animationId;
 try{
+  const THREE=await import('three');
   renderer=new THREE.WebGLRenderer({canvas:ambient,alpha:true,antialias:true,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.z=10;
-  scene.add(new THREE.HemisphereLight(0xf8edda,0x52634c,2.1));
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.z=10;
+  const hemi=new THREE.HemisphereLight(0xf8edda,0x52634c,2.1);scene.add(hemi);
   const key=new THREE.DirectionalLight(0xffe6bd,2.5);key.position.set(4,5,5);scene.add(key);
   const fill=new THREE.PointLight(0xc1cba8,15,24);fill.position.set(-4,1,5);scene.add(fill);
   const warm=new THREE.PointLight(0xc47f61,12,22);warm.position.set(5,-3,2);scene.add(warm);
-  world=new THREE.Group();scene.add(world);
-  const mats=[
-    new THREE.MeshPhysicalMaterial({color:0x879875,roughness:.32,metalness:.08,clearcoat:.65,transparent:true,opacity:.44}),
-    new THREE.MeshPhysicalMaterial({color:0xc47f61,roughness:.3,metalness:.08,clearcoat:.7,transparent:true,opacity:.38}),
-    new THREE.MeshPhysicalMaterial({color:0xe7bb72,roughness:.35,metalness:.04,clearcoat:.5,transparent:true,opacity:.48}),
-    new THREE.MeshPhysicalMaterial({color:0xb7c1a4,roughness:.25,metalness:.12,clearcoat:.8,transparent:true,opacity:.42})
-  ];
+  const world=new THREE.Group();scene.add(world);
+  const palette={
+    light:{colors:[0x879875,0xc47f61,0xe7bb72,0xb7c1a4],opacity:[.44,.38,.48,.42],dust:0x66785c,dustOpacity:.55,hemi:2.1,key:2.5},
+    dark:{colors:[0x9db28a,0xd98e6d,0xe7bb72,0xc9d4b6],opacity:[.5,.42,.52,.46],dust:0xb7c1a4,dustOpacity:.5,hemi:1.5,key:2}
+  };
+  const mats=palette.light.colors.map(c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.32,metalness:.08,clearcoat:.65,transparent:true,opacity:.44}));
   const forms=[];
   const isSmallScreen=matchMedia('(max-width: 700px)').matches;
   const formCount=isSmallScreen?8:17;
@@ -99,7 +146,11 @@ try{
   const count=isSmallScreen?150:450,positions=new Float32Array(count*3);
   for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*17;positions[i*3+1]=(Math.random()-.5)*11;positions[i*3+2]=(Math.random()-.5)*6-1}
   const dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
-  const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0x66785c,size:.018,transparent:true,opacity:.55,sizeAttenuation:true}));scene.add(dust);
+  const dustMat=new THREE.PointsMaterial({color:0x66785c,size:.018,transparent:true,opacity:.55,sizeAttenuation:true});
+  const dust=new THREE.Points(dustGeo,dustMat);scene.add(dust);
+  const paint=t=>{const p=palette[t==='dark'?'dark':'light'];mats.forEach((m,i)=>{m.color.setHex(p.colors[i]);m.opacity=p.opacity[i]});dustMat.color.setHex(p.dust);dustMat.opacity=p.dustOpacity;hemi.intensity=p.hemi;key.intensity=p.key};
+  paint(document.documentElement.dataset.theme);
+  window.addEventListener('themechange',e=>paint(e.detail));
   let mx=0,my=0;if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
   const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()};resize();addEventListener('resize',resize,{passive:true});
   const render=now=>{animationId=requestAnimationFrame(render);const t=now*.001;
@@ -108,5 +159,6 @@ try{
     if(!reduced)dust.rotation.y=t*.004;
     renderer.render(scene,camera);
   };animationId=requestAnimationFrame(render);
-}catch(err){console.warn('Ambient 3D background unavailable; CSS design remains fully usable.',err);ambient.style.display='none'}
+}catch(err){console.warn('Ambient 3D background unavailable; the rest of the site is unaffected.',err);ambient.style.display='none'}
 addEventListener('beforeunload',()=>{if(animationId)cancelAnimationFrame(animationId);renderer?.dispose()});
+})();

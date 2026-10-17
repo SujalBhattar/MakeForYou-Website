@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MakeForYou">
+  <rect width="64" height="64" rx="15" fill="#526b4c"/>
+  <path d="M15 46V28M15 34c0-9 14-9 14 0v12M29 34c0-9 14-9 14 0v12" fill="none" stroke="#f3eee4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#e7a07f" stroke-width="3.2" stroke-linecap="round"><path d="M50 10v13M43.7 13.5l12.6 6M56.3 13.5l-12.6 6"/></g>
+</svg>

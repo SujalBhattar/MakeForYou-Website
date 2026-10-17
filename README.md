@@ -24,7 +24,15 @@ python -m http.server 8000
 Then open http://localhost:8000, or use VS Code Live Server.
 
 ## Before launch
-1. In `script.js`, replace `hello@makeforyou.studio` with the email address that should receive enquiries.
+1. Enquiries go to `sbhattar688@gmail.com` (the `CONTACT_EMAIL` constant in `script.js`). Change it there if needed.
 2. The contact form opens the visitor's email app; it does not send or store data by itself.
 3. The Sujal Academy portfolio card links to https://sujal-academy.vercel.app/.
 4. Three.js and Google Fonts are loaded from CDNs, so the 3D scene and fonts need an internet connection.
+
+## Added in the latest pass
+- `404.html` custom error page (uses absolute paths, so host the site at the domain root, e.g. Vercel).
+- Favicons: `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`.
+- Dark mode: follows the system setting, with a toggle in the header (choice is remembered).
+- Form validation with inline error messages, and success/failure messages with a copy-message fallback.
+- Mobile menu fixes (sits above the page, hidden links are not focusable, closes on outside click or Esc), skip link, clickable phone/email/logo.
+- Three.js now loads defensively, so the menu, form and theme toggle work even if the CDN is blocked.
