@@ -7,6 +7,31 @@ window.addEventListener('load',()=>setTimeout(()=>$('.page-loader')?.classList.a
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');revealObserver.unobserve(e.target)}}),{threshold:.12});
 $$('.reveal').forEach((el,i)=>{el.style.setProperty('--reveal-delay',`${Math.min(i%5,4)*65}ms`);revealObserver.observe(el)});
 
+// Smooth, eased in-page scrolling (replaces the browser's abrupt native version).
+const easeInOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let scrollRaf=0;
+const glideTo=(y,after)=>{
+  cancelAnimationFrame(scrollRaf);
+  const start=scrollY,max=document.documentElement.scrollHeight-innerHeight,target=Math.max(0,Math.min(y,max)),dist=target-start;
+  if(reduced||Math.abs(dist)<2){scrollTo(0,target);after&&after();return}
+  const dur=Math.min(1100,Math.max(550,Math.abs(dist)*.45));let t0=null;
+  const stop=()=>{cancelAnimationFrame(scrollRaf);removeEventListener('wheel',stop);removeEventListener('touchstart',stop);removeEventListener('keydown',stop)};
+  addEventListener('wheel',stop,{passive:true,once:true});addEventListener('touchstart',stop,{passive:true,once:true});addEventListener('keydown',stop,{once:true});
+  const step=now=>{t0??=now;const p=Math.min((now-t0)/dur,1);scrollTo(0,start+dist*easeInOut(p));if(p<1)scrollRaf=requestAnimationFrame(step);else{stop();after&&after()}};
+  scrollRaf=requestAnimationFrame(step);
+};
+document.documentElement.classList.add('js-smooth');
+$$('a[href^="#"]').forEach(a=>{
+  const id=a.getAttribute('href').slice(1);
+  if(!id||id==='main'||a.classList.contains('wordmark'))return;
+  a.addEventListener('click',e=>{
+    const el=document.getElementById(id);if(!el)return;
+    e.preventDefault();
+    const pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+    glideTo(el.getBoundingClientRect().top+scrollY-pad,()=>{history.replaceState(null,'','#'+id)});
+  });
+});
+
 // Mobile menu and active section tracking.
 const menu=$('.menu-button'), nav=$('.nav');
 const setMenu=open=>{menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');nav.classList.toggle('open',open)};
@@ -16,7 +41,7 @@ document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.targ
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
 matchMedia('(min-width: 701px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 // Logo: always returns to the very top and keeps the address bar clean.
-$$('.wordmark').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setMenu(false);scrollTo({top:0,behavior:reduced?'auto':'smooth'});history.replaceState(null,'',location.pathname+location.search)}));
+$$('.wordmark').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setMenu(false);glideTo(0);history.replaceState(null,'',location.pathname+location.search)}));
 const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){$$('.nav a').forEach(a=>a.classList.toggle('current',a.hash===`#${e.target.id}`))}}),{rootMargin:'-35% 0px -55% 0px'});
 $$('main section[id]').forEach(s=>navObserver.observe(s));
 
@@ -25,6 +50,7 @@ $$('main section[id]').forEach(s=>navObserver.observe(s));
 const root=document.documentElement, themeBtn=$('.theme-toggle'), themeMeta=$('meta[name="theme-color"]');
 const store={get(){try{return localStorage.getItem('mfy-theme')}catch{return null}},set(v){try{localStorage.setItem('mfy-theme',v)}catch{}}};
 const applyTheme=(t,save)=>{
+  if(!reduced&&root.dataset.theme&&root.dataset.theme!==t){root.classList.add('theme-fade');clearTimeout(applyTheme.tm);applyTheme.tm=setTimeout(()=>root.classList.remove('theme-fade'),500)}
   root.dataset.theme=t;
   if(themeMeta)themeMeta.content=t==='dark'?'#0e1410':'#e9e3d6';
   themeBtn.setAttribute('aria-checked',String(t==='dark'));
