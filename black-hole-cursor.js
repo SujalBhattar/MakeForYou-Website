@@ -30,6 +30,10 @@
       z-index: 1;
       margin: 0;
     }
+    .mfy-blackhole-wrap.is-active > .hero-title {
+      -webkit-mask-image: radial-gradient(circle var(--mfy-lens-radius, 88px) at var(--mfy-lens-x, 0px) var(--mfy-lens-y, 0px), transparent 98%, #000 101%);
+      mask-image: radial-gradient(circle var(--mfy-lens-radius, 88px) at var(--mfy-lens-x, 0px) var(--mfy-lens-y, 0px), transparent 98%, #000 101%);
+    }
     .mfy-blackhole-lens {
       position: absolute !important;
       inset: 0;
@@ -69,6 +73,7 @@
   document.body.append(filterSvg);
 
   const radius = window.matchMedia("(max-width: 700px)").matches ? 66 : 88;
+  wrapper.style.setProperty("--mfy-lens-radius", radius + "px");
   let active = false;
   let latestPointer = null;
   let frame = 0;
