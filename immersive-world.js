@@ -164,10 +164,10 @@
       renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
     };
     resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
-    let visible=true,started=false;
+    let visible=true;
     observer=new IntersectionObserver(entries=>{
       visible=entries[0]?.isIntersecting??true;
-      if(visible&&!started){started=true;draw(0)}
+      if(visible&&!raf)draw(0);
       if(!visible&&raf){cancelAnimationFrame(raf);raf=0}
     },{threshold:0});
     const draw=now=>{
