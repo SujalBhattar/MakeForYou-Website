@@ -1,114 +1,282 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e9e3d6">
-<script>(function(){try{var s=localStorage.getItem('mfy-theme');var t=s==='dark'?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0e1410':'#e9e3d6'}catch(e){}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MakeForYou | Independent Web Design &amp; Development Studio</title>
 <meta name="description" content="MakeForYou is an independent studio that designs and builds thoughtful, responsive websites, landing pages and web apps. Tell us about your idea.">
 <meta name="author" content="MakeForYou">
-<meta property="og:type" content="website"><meta property="og:site_name" content="MakeForYou"><meta property="og:title" content="MakeForYou | Independent Web Design &amp; Development Studio"><meta property="og:description" content="Thoughtful websites, landing pages and web apps, designed and built with care.">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="MakeForYou | Independent Web Design &amp; Development Studio"><meta name="twitter:description" content="Thoughtful websites, landing pages and web apps, designed and built with care.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500,20,1;0,9..144,600,20,1;1,9..144,500,20,1;1,9..144,600,20,1&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#e5e8ce">
+<meta name="color-scheme" content="light dark">
+<script src="js/theme-init.js"></script>
+
+<!-- Domain: if the site moves, replace makeforyou.vercel.app here and in robots.txt and sitemap.xml -->
+<link rel="canonical" href="https://makeforyou.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MakeForYou">
+<meta property="og:locale" content="en">
+<meta property="og:url" content="https://makeforyou.vercel.app/">
+<meta property="og:title" content="MakeForYou | Independent Web Design &amp; Development Studio">
+<meta property="og:description" content="Thoughtful websites, landing pages and web apps, designed and built with care.">
+<meta property="og:image" content="https://makeforyou.vercel.app/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A green glass seed opening into four petals beside the words: Digital should feel a little more human.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MakeForYou | Independent Web Design &amp; Development Studio">
+<meta name="twitter:description" content="Thoughtful websites, landing pages and web apps, designed and built with care.">
+<meta name="twitter:image" content="https://makeforyou.vercel.app/og-image.jpg">
+<meta name="twitter:image:alt" content="A green glass seed opening into four petals beside the words: Digital should feel a little more human.">
+
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/fraunces-display-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+<script type="module" src="script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://makeforyou.vercel.app/#studio",
+      "name": "MakeForYou",
+      "url": "https://makeforyou.vercel.app/",
+      "image": "https://makeforyou.vercel.app/og-image.jpg",
+      "description": "Independent studio that designs and builds thoughtful, responsive websites, landing pages and web apps.",
+      "email": "sbhattar688@gmail.com",
+      "telephone": "+918249454089",
+      "sameAs": ["https://www.instagram.com/that.marwadi_guy/"],
+      "makesOffer": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Websites"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Landing pages"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Web apps"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website redesigns"}}
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://makeforyou.vercel.app/#website",
+      "name": "MakeForYou",
+      "url": "https://makeforyou.vercel.app/",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://makeforyou.vercel.app/#studio"}
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<canvas id="ambient-scene" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="pointer-halo" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
-<div class="page-loader" aria-hidden="true"><div class="loader-mark">m<span>f</span>y</div><div class="loader-track"><i></i></div><small>GROWING SOMETHING GOOD</small></div>
-<header class="header">
-<a href="#home" class="wordmark" aria-label="MakeForYou, back to top"><span class="wordmark-icon">m<span>✳</span></span><span>makeforyou<span class="wordmark-period">.</span></span></a>
-<nav class="nav" id="site-nav" aria-label="Main navigation"><a href="#studio">Our nature</a><a href="#services">What we do</a><a href="#work">Selected work</a><a class="nav-contact" href="#contact">Contact</a></nav>
-<div class="header-tools">
-<a href="#contact" class="header-cta">Have a project? <span>↗</span></a>
-<button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch between light and dark"><span class="tt-opt tt-light"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span>Light</span></span><span class="tt-opt tt-dark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span>Dark</span></span><i class="tt-thumb" aria-hidden="true"></i></button>
-<button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav"><i></i><i></i></button>
-</div>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12C12 7.5 9 5 4 5c0 4.5 3 7 8 7ZM12 14.5c0-4 2.8-6.5 8-6.5 0 4-3 6.5-8 6.5Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+</svg>
+
+<canvas class="scene" id="scene" aria-hidden="true"></canvas>
+
+<header class="header" id="header">
+  <a href="#home" class="wordmark" aria-label="MakeForYou, back to top"><svg class="icon"><use href="#i-sprout"/></svg><span>makeforyou.</span></a>
+  <nav class="nav" id="site-nav" aria-label="Main navigation">
+    <a href="#studio">Our nature</a>
+    <a href="#services">What we do</a>
+    <a href="#work">Selected work</a>
+    <a class="nav-contact" href="#contact">Contact</a>
+  </nav>
+  <div class="header-tools">
+    <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+      <span class="tt-opt tt-light"><svg class="icon"><use href="#i-sun"/></svg><span>Light</span></span>
+      <span class="tt-opt tt-dark"><svg class="icon"><use href="#i-moon"/></svg><span>Dark</span></span>
+    </button>
+    <a href="#contact" class="button button-small header-cta">Have a project?</a>
+    <button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav"><i></i><i></i></button>
+  </div>
 </header>
-<main id="main">
-<section class="hero" id="home">
-<div class="hero-left">
-<div class="overline reveal"><span class="overline-dot"></span> INDEPENDENT DIGITAL STUDIO <span class="overline-slash">/</span> MADE WITH INTENTION</div>
-<h1 class="hero-title reveal">Digital should<br>feel a little more<br><em>human.</em></h1>
-<p class="hero-lede reveal">We grow good ideas into thoughtful websites and digital experiences. Rooted in strategy. Made with feeling. Built for the real world.</p>
-<div class="hero-actions reveal"><a class="pill-button magnetic" href="#contact">Let's make something <span>↗</span></a><a class="under-link" href="#work"><span class="under-link-icon">↓</span> Wander through our work</a></div>
-<div class="hero-aside reveal"><span>DESIGN THAT BREATHES.</span><span>CODE THAT CARES.</span></div>
-</div>
-<div class="hero-composition" aria-label="A glimpse into the MakeForYou design world">
-  <div class="composition-orbit orbit-a"></div><div class="composition-orbit orbit-b"></div>
-  <div class="composition-label label-top">A STUDIO FOR WHAT'S NEXT <span>✳</span></div>
-  <div class="composition-card card-back"><span>THOUGHTFUL BY DESIGN</span><b>Less noise.<br>More meaning.</b><i>DESIGN / DEVELOPMENT / IDEAS</i></div>
-  <div class="composition-card card-front"><div class="mini-browser"><i></i><i></i><i></i><span>makeforyou</span></div><div class="mini-layout"><span>MAKE IT<br><em>MEAN SOMETHING.</em></span><div class="mini-shape"></div><small>BUILT AROUND YOU ↗</small></div></div>
-  <div class="composition-sticker">IDEAS<br>IN MOTION <span>↗</span></div>
-  <div class="composition-foot"><span>INDEPENDENT THINKING</span><span>EST. WITH INTENTION</span></div>
-</div>
-<div class="hero-index"><span>MFY / 001</span><span>SCROLL TO FEEL IT ↓</span></div>
-</section>
-<div class="marquee" aria-label="Studio capabilities"><div class="marquee-track"><span>WEB DESIGN</span><i>✳</i><span>CREATIVE DEVELOPMENT</span><i>✳</i><span>INTERACTIVE WORLDS</span><i>✳</i><span>THOUGHTFUL STRATEGY</span><i>✳</i><span>WEB DESIGN</span><i>✳</i><span>CREATIVE DEVELOPMENT</span><i>✳</i><span>INTERACTIVE WORLDS</span><i>✳</i><span>THOUGHTFUL STRATEGY</span><i>✳</i><span>WEB DESIGN</span><i>✳</i><span>CREATIVE DEVELOPMENT</span><i>✳</i><span>INTERACTIVE WORLDS</span><i>✳</i><span>THOUGHTFUL STRATEGY</span><i>✳</i><span>WEB DESIGN</span><i>✳</i><span>CREATIVE DEVELOPMENT</span><i>✳</i><span>INTERACTIVE WORLDS</span><i>✳</i><span>THOUGHTFUL STRATEGY</span><i>✳</i><span>WEB DESIGN</span><i>✳</i><span>CREATIVE DEVELOPMENT</span><i>✳</i><span>INTERACTIVE WORLDS</span><i>✳</i><span>THOUGHTFUL STRATEGY</span><i>✳</i><span>WEB DESIGN</span><i>✳</i><span>CREATIVE DEVELOPMENT</span><i>✳</i><span>INTERACTIVE WORLDS</span><i>✳</i><span>THOUGHTFUL STRATEGY</span><i>✳</i><span>WEB DESIGN</span><i>✳</i><span>CREATIVE DEVELOPMENT</span><i>✳</i><span>INTERACTIVE WORLDS</span><i>✳</i><span>THOUGHTFUL STRATEGY</span><i>✳</i><span>WEB DESIGN</span><i>✳</i><span>CREATIVE DEVELOPMENT</span><i>✳</i><span>INTERACTIVE WORLDS</span><i>✳</i><span>THOUGHTFUL STRATEGY</span><i>✳</i></div></div>
 
-<section class="intro section-wrap" id="studio">
-<div class="section-kicker reveal"><span>01</span> / A DIFFERENT KIND OF STUDIO</div>
-<div class="intro-main">
-<h2 class="reveal">Not louder.<br><em>More alive.</em></h2>
-<div class="intro-copy reveal"><p>The web doesn't need more noise. It needs more care, more character, and more little moments that make someone stop and feel something.</p><p>MakeForYou brings thoughtful design and purposeful technology together, creating digital places that feel like they could only belong to you.</p><a class="under-link" href="#contact">A bit about your idea <span class="arrow">↗</span></a></div>
-</div>
-<div class="intro-bottom"><span>LESS TEMPLATE. MORE SOUL.</span><div class="leaf-mark">✳</div><span>SMALL DETAILS, BIG FEELING.</span></div>
+<main id="main" tabindex="-1">
+
+<section class="hero wrap" id="home" data-chapter="hero">
+  <div class="hero-copy">
+    <p class="kicker">Independent digital studio, made with intention</p>
+    <h1 data-gravity>Digital should<br>feel a little more<br><em>human.</em></h1>
+    <p class="lede">We grow good ideas into thoughtful websites and digital experiences. Rooted in strategy. Made with feeling. Built for the real world.</p>
+    <div class="actions">
+      <a class="button" href="#contact" data-magnetic>Let's make something <svg class="icon"><use href="#i-out"/></svg></a>
+      <a class="link" href="#work"><svg class="icon"><use href="#i-down"/></svg> Wander through our work</a>
+    </div>
+  </div>
+  <div class="still still-hero" aria-hidden="true">
+    <img class="only-light" src="assets/images/seed-light.webp" alt="" width="1000" height="1000" loading="lazy">
+    <img class="only-dark" src="assets/images/seed-dark.webp" alt="" width="1000" height="1000" loading="lazy">
+  </div>
+  <p class="growing" aria-hidden="true"><i></i>Growing something good</p>
+  <p class="hero-foot"><span>Design that breathes.</span> <span>Code that cares.</span></p>
 </section>
 
-<section class="services section-wrap" id="services">
-<div class="section-head reveal"><div><div class="section-kicker"><span>02</span> / WHAT WE GROW</div><h2>Good ideas,<br><em>good homes.</em></h2></div><p>From a first digital hello to a fully fledged online world, we make the pieces fit together with purpose.</p></div>
-<div class="service-list">
-<article class="service-row reveal"><div class="service-index">01</div><div class="service-icon icon-web"><span></span><span></span><span></span></div><div class="service-text"><h3>Websites with roots.</h3><p>Distinctive, responsive websites that give your brand a place to grow and your audience a reason to stay.</p></div><a class="service-arrow" href="#contact" aria-label="Enquire about websites">↗</a><div class="service-bg-word">ROOTS</div></article>
-<article class="service-row reveal"><div class="service-index">02</div><div class="service-icon icon-launch">↗</div><div class="service-text"><h3>Launches with life.</h3><p>Focused landing pages for new ideas, products and moments that deserve a thoughtful first impression.</p></div><a class="service-arrow" href="#contact" aria-label="Enquire about landing pages">↗</a><div class="service-bg-word">BLOOM</div></article>
-<article class="service-row reveal"><div class="service-index">03</div><div class="service-icon icon-app"><span class="app-dot"></span><span class="app-dot"></span><span class="app-dot"></span><span class="app-dot"></span></div><div class="service-text"><h3>Tools with purpose.</h3><p>Useful web apps and interactive experiences that turn complex things into clear, human moments.</p></div><a class="service-arrow" href="#contact" aria-label="Enquire about web apps">↗</a><div class="service-bg-word">GROW</div></article>
-<article class="service-row reveal"><div class="service-index">04</div><div class="service-icon icon-refresh">⟳</div><div class="service-text"><h3>Second lives for good things.</h3><p>A considered redesign for a website that's ready to feel clearer, faster, more useful and more you.</p></div><a class="service-arrow" href="#contact" aria-label="Enquire about redesigns">↗</a><div class="service-bg-word">RENEW</div></article>
+<div class="marquee" role="group" aria-label="Studio capabilities">
+  <div class="marquee-track">
+    <p><span>Web design</span><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><span>Creative development</span><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><span>Interactive worlds</span><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><span>Thoughtful strategy</span><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></p>
+    <p aria-hidden="true"><span>Web design</span><svg class="icon"><use href="#i-sprout"/></svg><span>Creative development</span><svg class="icon"><use href="#i-sprout"/></svg><span>Interactive worlds</span><svg class="icon"><use href="#i-sprout"/></svg><span>Thoughtful strategy</span><svg class="icon"><use href="#i-sprout"/></svg></p>
+  </div>
 </div>
+
+<section class="studio wrap" id="studio" data-chapter="studio">
+  <p class="kicker" data-reveal>A different kind of studio</p>
+  <h2 class="display-xl" data-gravity data-reveal>Not louder.<br><em>More alive.</em></h2>
+  <div class="studio-copy" data-reveal>
+    <p class="large">The web doesn't need more noise. It needs more care, more character, and more little moments that make someone stop and feel something.</p>
+    <p>MakeForYou brings thoughtful design and purposeful technology together, creating digital places that feel like they could only belong to you.</p>
+    <a class="link" href="#contact">A bit about your idea <svg class="icon"><use href="#i-out"/></svg></a>
+  </div>
+  <ul class="studio-notes" data-reveal>
+    <li>Less noise. More meaning.</li>
+    <li>Less template. More soul.</li>
+    <li>Small details, big feeling.</li>
+  </ul>
 </section>
 
-<section class="work section-wrap" id="work">
-<div class="section-head reveal"><div><div class="section-kicker"><span>03</span> / A FEW LITTLE WORLDS</div><h2>Ideas in <em>the wild.</em></h2></div><p>A couple of things we have actually made: our learning platform, and this very studio. No imaginary client projects, just work with a real home.</p></div>
-<div class="work-grid">
-<a href="https://sujal-academy.vercel.app/" target="_blank" rel="noopener noreferrer" class="project project-wide reveal"><div class="project-art art-academy"><div class="academy-orb"></div><div class="academy-window"><div class="academy-bar"><span>SA</span><small>SUJAL ACADEMY ↗</small></div><div class="academy-copy"><small>LEARN. UNDERSTAND. CREATE.</small><strong>Make room<br>for <em>curiosity.</em></strong><div class="academy-lines"><i></i><i></i><i></i></div><b>EXPLORE THE HUB&nbsp; ↗</b></div><div class="academy-sun"></div></div><span class="art-index">01 / LIVE WEBSITE</span></div><div class="project-caption"><div><h3>Sujal Academy / Learning, made clearer</h3><p>Education platform · Live website</p></div><span class="caption-arrow">↗</span></div></a>
-<div class="project project-tall project-static reveal"><div class="project-art art-mfy"><div class="mfy-ribbon">INDEPENDENT STUDIO · 2026</div><div class="mfy-symbol">m<span>✳</span>y</div><div class="mfy-art-copy"><small>MAKEFORYOU PRESENTS</small><strong>Good things<br>take <em>shape.</em></strong><span>Strategy / Design / Development</span></div><div class="mfy-orb orb-one"></div><div class="mfy-orb orb-two"></div><div class="mfy-bottom">MADE WITH INTENTION ↗</div></div><div class="project-caption"><div><h3>MakeForYou / Our own little world</h3><p>Studio website · The work behind the work</p></div></div></div>
-</div>
-<p class="concept-disclaimer"><span></span> Real projects, real links. Sujal Academy opens in a new tab.</p>
+<section class="services wrap" id="services" data-chapter="services">
+  <div class="services-list">
+    <header class="services-head">
+      <p class="kicker" data-reveal>What we grow</p>
+      <h2 data-gravity data-reveal>Good ideas,<br><em>good homes.</em></h2>
+      <p class="large" data-reveal>From a first digital hello to a fully fledged online world, we make the pieces fit together with purpose.</p>
+    </header>
+    <article class="service" data-petal="0">
+      <p class="service-tag">Websites</p>
+      <h3>Websites with roots.</h3>
+      <p>Distinctive, responsive websites that give your brand a place to grow and your audience a reason to stay.</p>
+      <a class="link" href="#contact">Enquire about websites <svg class="icon"><use href="#i-out"/></svg></a>
+    </article>
+    <article class="service" data-petal="1">
+      <p class="service-tag">Landing pages</p>
+      <h3>Launches with life.</h3>
+      <p>Focused landing pages for new ideas, products and moments that deserve a thoughtful first impression.</p>
+      <a class="link" href="#contact">Enquire about landing pages <svg class="icon"><use href="#i-out"/></svg></a>
+    </article>
+    <article class="service" data-petal="2">
+      <p class="service-tag">Web apps</p>
+      <h3>Tools with purpose.</h3>
+      <p>Useful web apps and interactive experiences that turn complex things into clear, human moments.</p>
+      <a class="link" href="#contact">Enquire about web apps <svg class="icon"><use href="#i-out"/></svg></a>
+    </article>
+    <article class="service" data-petal="3">
+      <p class="service-tag">Redesigns</p>
+      <h3>Second lives for good things.</h3>
+      <p>A considered redesign for a website that's ready to feel clearer, faster, more useful and more you.</p>
+      <a class="link" href="#contact">Enquire about redesigns <svg class="icon"><use href="#i-out"/></svg></a>
+    </article>
+  </div>
+  <div class="still still-services" aria-hidden="true">
+    <img class="only-light" src="assets/images/bloom-light.webp" alt="" width="1000" height="1000" loading="lazy">
+    <img class="only-dark" src="assets/images/bloom-dark.webp" alt="" width="1000" height="1000" loading="lazy">
+  </div>
 </section>
 
-<section class="manifesto">
-<div class="manifesto-bg-shape"></div><div class="manifesto-inner section-wrap">
-<div class="section-kicker reveal"><span>04</span> / OUR NATURE</div>
-<div class="manifesto-content"><h2 class="reveal">Made with care.<br>Built to <em>belong.</em></h2><div class="manifesto-text reveal"><p>Good digital work isn't just about what a screen can do. It's about how it makes someone feel, what it helps them understand, and whether it makes their day a little easier.</p><p>We stay curious, keep the process collaborative, and give every detail a reason to exist. The result should feel considered, never overcomplicated.</p><a class="dark-pill" href="#contact">Tell us what you're growing <span>↗</span></a></div></div>
-<div class="manifesto-foot"><span>HUMAN BY NATURE</span><span class="manifesto-symbol">m✳y</span><span>MADE FOR WHAT MATTERS</span></div>
-</div></section>
-
-<section class="process section-wrap">
-<div class="section-head reveal"><div><div class="section-kicker"><span>05</span> / THE WAY WE WORK</div><h2>Room to grow.<br><em>Clear steps.</em></h2></div><p>Good things take care. We keep the process open, practical and collaborative, so there are no mysterious black boxes.</p></div>
-<div class="process-grid"><article class="process-step reveal"><span>01 / LISTEN</span><div class="step-symbol">◌</div><h3>Find the seed.</h3><p>We start with your goals, your people and the little thing that makes this idea yours.</p></article><article class="process-step reveal"><span>02 / IMAGINE</span><div class="step-symbol">✳</div><h3>Give it shape.</h3><p>We map the experience, explore the visual language and agree on what matters most.</p></article><article class="process-step reveal"><span>03 / MAKE</span><div class="step-symbol">⌁</div><h3>Bring it to life.</h3><p>Design and development grow together, with thoughtful details and real-world performance in mind.</p></article><article class="process-step reveal"><span>04 / RELEASE</span><div class="step-symbol">↗</div><h3>Let it grow.</h3><p>We test, polish and prepare your site to meet the world beyond the design file.</p></article></div>
+<section class="work wrap" id="work" data-chapter="work">
+  <header class="work-head">
+    <h2 data-gravity data-reveal>Ideas in <em>the wild.</em></h2>
+    <div data-reveal>
+      <p class="kicker">A few little worlds</p>
+      <p class="large">A couple of things we have actually made: our learning platform, and this very studio. No imaginary client projects, just work with a real home.</p>
+    </div>
+  </header>
+  <a class="project project-academy" href="https://sujal-academy.vercel.app/" target="_blank" rel="noopener noreferrer" data-reveal>
+    <div class="project-art"><img src="assets/images/sujal-academy.webp" alt="The Sujal Academy home page: Learn. Understand. Create." width="1600" height="1000" loading="lazy" decoding="async"></div>
+    <div class="project-text">
+      <h3>Sujal Academy</h3>
+      <span class="project-line">Learning, made clearer. Make room for curiosity.</span>
+      <span class="project-meta">Education platform, live website</span>
+      <span class="link">Explore the hub <svg class="icon"><use href="#i-out"/></svg><span class="sr-only">(opens in a new tab)</span></span>
+    </div>
+  </a>
+  <div class="project project-mfy" data-reveal>
+    <div class="project-text">
+      <h3>MakeForYou</h3>
+      <p class="project-line">Our own little world. Good things take <em>shape.</em></p>
+      <p class="project-meta">Studio website, the work behind the work</p>
+      <p class="project-meta">Strategy, design, development</p>
+    </div>
+    <div class="project-art"><img class="only-light" src="assets/images/mfy-petals.webp" alt="The MakeForYou seed in full bloom, each petal carrying a small page layout" width="1200" height="1200" loading="lazy" decoding="async"><img class="only-dark" src="assets/images/mfy-petals-dark.webp" alt="The MakeForYou seed in full bloom, each petal carrying a small page layout" width="1200" height="1200" loading="lazy" decoding="async"></div>
+  </div>
+  <p class="work-note">Real projects, real links. Sujal Academy opens in a new tab.</p>
 </section>
 
-<section class="contact section-wrap" id="contact">
-<div class="contact-shell reveal"><div class="contact-left"><div class="section-kicker"><span>06</span> / SOMETHING STARTS HERE</div><h2>What are you<br><em>dreaming up?</em></h2><p>Send over the idea, the question, or the messy first draft. We'll take it from there, together.</p><div class="contact-doodle">✳ <span>GOOD THINGS<br>START SMALL.</span></div>
-<div class="contact-methods" aria-label="Contact MakeForYou">
-<a class="contact-method" href="tel:+918249454089"><span class="contact-method-icon" aria-hidden="true">☎</span><span class="contact-method-copy"><small>PHONE</small><strong>Give us a call</strong><em>+91 82494 54089</em></span><span class="contact-method-arrow" aria-hidden="true">↗</span></a>
-<a class="contact-method" href="https://wa.me/918249454089" target="_blank" rel="noopener noreferrer"><span class="contact-method-icon" aria-hidden="true">↗</span><span class="contact-method-copy"><small>WHATSAPP</small><strong>Let's chat directly</strong><em>+91 82494 54089</em></span><span class="contact-method-arrow" aria-hidden="true">↗</span></a>
-<a class="contact-method" href="https://www.instagram.com/that.marwadi_guy/" target="_blank" rel="noopener noreferrer"><span class="contact-method-icon contact-instagram" aria-hidden="true">◎</span><span class="contact-method-copy"><small>INSTAGRAM</small><strong>Find us in the feed</strong><em>@that.marwadi_guy</em></span><span class="contact-method-arrow" aria-hidden="true">↗</span></a>
-<a class="contact-method" href="mailto:sbhattar688@gmail.com"><span class="contact-method-icon" aria-hidden="true">✉</span><span class="contact-method-copy"><small>EMAIL</small><strong>Send a little note</strong><em>sbhattar688@gmail.com</em></span><span class="contact-method-arrow" aria-hidden="true">↗</span></a>
-</div></div>
-<form class="contact-form" id="contact-form" novalidate>
-<label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" placeholder="What should we call you?" required maxlength="80" aria-describedby="err-name"><span class="field-error" id="err-name" aria-live="polite"></span></label>
-<label for="f-email">Your email<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourthing.com" required maxlength="120" aria-describedby="err-email"><span class="field-error" id="err-email" aria-live="polite"></span></label>
-<label for="f-project">What are we making?<select id="f-project" name="project" required aria-describedby="err-project"><option value="" disabled selected>Choose your starting point</option><option>A new website</option><option>A landing page</option><option>A web app / digital tool</option><option>A website redesign</option><option>Something a little different</option></select><span class="field-error" id="err-project" aria-live="polite"></span></label>
-<label for="f-details">Tell us a little more<textarea id="f-details" name="details" rows="3" maxlength="1500" placeholder="The idea, the goal, the feeling..."></textarea></label>
-<button class="pill-button form-submit" type="submit">Let's start a conversation <span>↗</span></button>
-<p class="form-note">Sending opens your email app with the message ready to go. Nothing is stored on this site.</p>
-<div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
-<noscript><p class="form-note">The form needs JavaScript. You can always email <a href="mailto:sbhattar688@gmail.com">sbhattar688@gmail.com</a> directly.</p></noscript>
-</form></div>
+<section class="manifesto" id="manifesto" data-chapter="manifesto">
+  <div class="wrap">
+    <p class="kicker" data-reveal>Our nature</p>
+    <h2 class="display-xl" data-gravity data-reveal>Made with care.<br>Built to <em>belong.</em></h2>
+    <div class="manifesto-text" data-reveal>
+      <p class="large">Good digital work isn't just about what a screen can do. It's about how it makes someone feel, what it helps them understand, and whether it makes their day a little easier.</p>
+      <p>We stay curious, keep the process collaborative, and give every detail a reason to exist. The result should feel considered, never overcomplicated.</p>
+      <a class="button" href="#contact" data-magnetic>Tell us what you're growing <svg class="icon"><use href="#i-out"/></svg></a>
+    </div>
+    <p class="manifesto-foot"><span>Human by nature.</span> <span>Made for what matters.</span></p>
+  </div>
+</section>
+
+<section class="process wrap" id="process" data-chapter="process">
+  <header class="process-head">
+    <p class="kicker" data-reveal>The way we work</p>
+    <h2 data-gravity data-reveal>Room to grow. <em>Clear steps.</em></h2>
+    <p class="large" data-reveal>Good things take care. We keep the process open, practical and collaborative, so there are no mysterious black boxes.</p>
+  </header>
+  <div class="still still-process" aria-hidden="true">
+    <img class="only-light" src="assets/images/bloom-light.webp" alt="" width="1000" height="1000" loading="lazy">
+    <img class="only-dark" src="assets/images/bloom-dark.webp" alt="" width="1000" height="1000" loading="lazy">
+  </div>
+  <ol class="steps">
+    <li class="step" data-stage="1"><p class="step-name">Listen</p><h3>Find the seed.</h3><p>We start with your goals, your people and the little thing that makes this idea yours.</p></li>
+    <li class="step" data-stage="2"><p class="step-name">Imagine</p><h3>Give it shape.</h3><p>We map the experience, explore the visual language and agree on what matters most.</p></li>
+    <li class="step" data-stage="3"><p class="step-name">Make</p><h3>Bring it to life.</h3><p>Design and development grow together, with thoughtful details and real-world performance in mind.</p></li>
+    <li class="step" data-stage="4"><p class="step-name">Release</p><h3>Let it grow.</h3><p>We test, polish and prepare your site to meet the world beyond the design file.</p></li>
+  </ol>
+</section>
+
+<section class="contact wrap" id="contact" data-chapter="contact">
+  <div class="contact-intro">
+    <p class="kicker" data-reveal>Something starts here</p>
+    <h2 data-gravity data-reveal>What are you<br><em>dreaming up?</em></h2>
+    <p class="large" data-reveal>Send over the idea, the question, or the messy first draft. We'll take it from there, together. Good things start small.</p>
+    <ul class="methods" aria-label="Contact MakeForYou">
+      <li><a href="tel:+918249454089"><span>Give us a call</span><strong>+91 82494 54089</strong></a></li>
+      <li><a href="https://wa.me/918249454089" target="_blank" rel="noopener noreferrer"><span>Let's chat directly</span><strong>WhatsApp</strong></a></li>
+      <li><a href="https://www.instagram.com/that.marwadi_guy/" target="_blank" rel="noopener noreferrer"><span>Find us in the feed</span><strong>@that.marwadi_guy</strong></a></li>
+      <li><a href="mailto:sbhattar688@gmail.com"><span>Send a little note</span><strong>sbhattar688@gmail.com</strong></a></li>
+    </ul>
+  </div>
+  <form class="form" id="contact-form" novalidate>
+    <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="What should we call you?" required maxlength="80" aria-describedby="err-name"><p class="field-error" id="err-name" aria-live="polite"></p></div>
+    <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourthing.com" required maxlength="120" aria-describedby="err-email"><p class="field-error" id="err-email" aria-live="polite"></p></div>
+    <div class="field"><label for="f-project">What are we making?</label><select id="f-project" name="project" required aria-describedby="err-project"><option value="" disabled selected>Choose your starting point</option><option>A new website</option><option>A landing page</option><option>A web app / digital tool</option><option>A website redesign</option><option>Something a little different</option></select><p class="field-error" id="err-project" aria-live="polite"></p></div>
+    <div class="field"><label for="f-details">Tell us a little more</label><textarea id="f-details" name="details" rows="4" maxlength="1500" placeholder="The idea, the goal, the feeling..."></textarea></div>
+    <button class="button" type="submit">Let's start a conversation <svg class="icon"><use href="#i-out"/></svg></button>
+    <p class="form-note">Sending opens your email app with the message ready to go. Nothing is stored on this site.</p>
+    <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    <noscript><p class="form-note">The form needs JavaScript. You can always email <a href="mailto:sbhattar688@gmail.com">sbhattar688@gmail.com</a> directly.</p></noscript>
+  </form>
 </section>
 </main>
-<footer class="footer section-wrap"><a href="#home" class="wordmark" aria-label="MakeForYou, back to top"><span class="wordmark-icon">m<span>✳</span></span><span>makeforyou<span class="wordmark-period">.</span></span></a><p>Good things, made with care.</p><nav class="footer-links" aria-label="Footer"><a href="#studio">Our nature</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Say hello ↗</a><a href="tel:+918249454089">Call ↗</a><a href="https://wa.me/918249454089" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://www.instagram.com/that.marwadi_guy/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="mailto:sbhattar688@gmail.com">Email ↗</a><a href="#home">Back to top ↑</a><span>© <span id="year">2026</span> MAKEFORYOU. ALL RIGHTS RESERVED.</span></nav></footer>
-<script type="module" src="script.js"></script>
-</body></html>
+
+<footer class="footer" data-opaque>
+  <div class="wrap footer-top">
+    <p class="footer-line">Good things, made with care.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#studio">Our nature</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Say hello</a>
+      <a href="tel:+918249454089">Call</a><a href="https://wa.me/918249454089" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/that.marwadi_guy/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="mailto:sbhattar688@gmail.com">Email</a>
+    </nav>
+  </div>
+  <a href="#home" class="footer-mark" aria-label="MakeForYou, back to top"><span aria-hidden="true">makeforyou.</span></a>
+  <div class="wrap footer-end"><span>© <span id="year">2026</span> MakeForYou. All rights reserved.</span><a href="#home">Back to top <svg class="icon"><use href="#i-up"/></svg></a></div>
+</footer>
+</body>
+</html>
