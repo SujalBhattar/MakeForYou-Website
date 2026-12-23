@@ -6,9 +6,9 @@
 <title>MakeForYou | Independent Web Design &amp; Development Studio</title>
 <meta name="description" content="MakeForYou is an independent studio that designs and builds thoughtful, responsive websites, landing pages and web apps. Tell us about your idea.">
 <meta name="author" content="MakeForYou">
-<meta name="theme-color" content="#e5e8ce">
-<meta name="color-scheme" content="light dark">
-<script src="js/theme-init.js"></script>
+<meta name="theme-color" content="#0f1811">
+<meta name="color-scheme" content="dark">
+<script src="js/scene-init.js"></script>
 
 <!-- Domain: if the site moves, replace makeforyou.vercel.app here and in robots.txt and sitemap.xml -->
 <link rel="canonical" href="https://makeforyou.vercel.app/">
@@ -78,8 +78,6 @@
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
   <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12C12 7.5 9 5 4 5c0 4.5 3 7 8 7ZM12 14.5c0-4 2.8-6.5 8-6.5 0 4-3 6.5-8 6.5Z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 </svg>
 
 <canvas class="scene" id="scene" aria-hidden="true"></canvas>
@@ -94,10 +92,6 @@
     <a class="nav-contact" href="#contact">Contact</a>
   </nav>
   <div class="header-tools">
-    <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
-      <span class="tt-opt tt-light"><svg class="icon"><use href="#i-sun"/></svg><span>Light</span></span>
-      <span class="tt-opt tt-dark"><svg class="icon"><use href="#i-moon"/></svg><span>Dark</span></span>
-    </button>
     <a href="#contact" class="button button-small header-cta">Have a project?</a>
     <button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav"><i></i><i></i></button>
   </div>
@@ -116,8 +110,7 @@
     </div>
   </div>
   <div class="still still-hero" aria-hidden="true">
-    <img class="only-light" src="assets/images/seed-light.webp" alt="" width="1000" height="1000" loading="lazy">
-    <img class="only-dark" src="assets/images/seed-dark.webp" alt="" width="1000" height="1000" loading="lazy">
+    <img src="assets/images/seed-dark.webp" alt="" width="1000" height="1000" loading="lazy">
   </div>
   <p class="growing" aria-hidden="true"><i></i>Growing something good</p>
   <p class="hero-foot"><span>Design that breathes.</span> <span>Code that cares.</span></p>
@@ -178,8 +171,7 @@
     </article>
   </div>
   <div class="still still-services" aria-hidden="true">
-    <img class="only-light" src="assets/images/bloom-light.webp" alt="" width="1000" height="1000" loading="lazy">
-    <img class="only-dark" src="assets/images/bloom-dark.webp" alt="" width="1000" height="1000" loading="lazy">
+    <img src="assets/images/bloom-dark.webp" alt="" width="1000" height="1000" loading="lazy">
   </div>
 </section>
 
@@ -210,7 +202,7 @@
         <div><dt>The build</dt><dd>HTML, CSS, JavaScript and Three.js, with no build step.</dd></div>
       </dl>
     </div>
-    <div class="project-art"><img class="only-light" src="assets/images/mfy-petals.webp" alt="The MakeForYou seed in full bloom, each petal carrying a small page layout" width="1200" height="1200" loading="lazy" decoding="async"><img class="only-dark" src="assets/images/mfy-petals-dark.webp" alt="The MakeForYou seed in full bloom, each petal carrying a small page layout" width="1200" height="1200" loading="lazy" decoding="async"></div>
+    <div class="project-art"><img src="assets/images/mfy-petals-dark.webp" alt="The MakeForYou seed in full bloom, each petal carrying a small page layout" width="1200" height="1200" loading="lazy" decoding="async"></div>
   </article>
   <p class="work-note">Real projects, real links. Sujal Academy opens in a new tab.</p>
 </section>
@@ -235,8 +227,7 @@
     <p class="large" data-reveal>Good things take care. We keep the process open, practical and collaborative, so there are no mysterious black boxes.</p>
   </header>
   <div class="still still-process" aria-hidden="true">
-    <img class="only-light" src="assets/images/bloom-light.webp" alt="" width="1000" height="1000" loading="lazy">
-    <img class="only-dark" src="assets/images/bloom-dark.webp" alt="" width="1000" height="1000" loading="lazy">
+    <img src="assets/images/bloom-dark.webp" alt="" width="1000" height="1000" loading="lazy">
   </div>
   <ol class="steps">
     <li class="step" data-stage="1"><p class="step-name">Listen</p><h3>Find the seed.</h3><p>We start with your goals, your people and the little thing that makes this idea yours.</p></li>
@@ -272,14 +263,13 @@
 
 <div class="closing" data-chapter="finale">
   <div class="still still-closing" aria-hidden="true">
-    <img class="only-light" src="assets/images/bloom-light.webp" alt="" width="1000" height="1000" loading="lazy">
-    <img class="only-dark" src="assets/images/bloom-dark.webp" alt="" width="1000" height="1000" loading="lazy">
+    <img src="assets/images/bloom-dark.webp" alt="" width="1000" height="1000" loading="lazy">
   </div>
   <a href="#home" class="footer-mark" aria-label="MakeForYou, back to top"><span aria-hidden="true">makeforyou.</span></a>
 </div>
 </main>
 
-<footer class="footer" data-opaque>
+<footer class="footer">
   <div class="wrap footer-top">
     <p class="footer-line">Good things, made with care.</p>
     <nav class="footer-links" aria-label="Footer">

@@ -1,5 +1,6 @@
 import * as THREE from '../../vendor/three-0.188.0/three.module.min.js';
 import { noise } from './glsl.js';
+import { palette as p } from './palette.js';
 
 // Sage ribbons that stream past the centrepiece, part around it, take on its light.
 // They are drawn twice: the half behind the centrepiece before it (so the glass refracts it), the half in front after it.
@@ -114,9 +115,9 @@ export function createLiquid(tier) {
   return {
     objects: [behind, front],
     setTier: build,
-    setTheme(p, name) {
+    paint() {
       uniforms.uDeep.value.set(p.liquidDeep); uniforms.uBody.value.set(p.liquid); uniforms.uLight.value.set(p.liquidLight);
-      alpha = p.liquidAlpha; uniforms.uGlow.value = name === 'dark' ? 0.2 : 0.1;
+      alpha = p.liquidAlpha;
     },
     update(s) {
       uniforms.uTime.value = s.time; uniforms.uOrbit.value = s.orbit; uniforms.uPart.value = 1 + s.widest * 0.75;

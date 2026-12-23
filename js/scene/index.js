@@ -1,7 +1,6 @@
 import * as THREE from '../../vendor/three-0.188.0/three.module.min.js';
 import { config } from '../config.js';
 import { clamp, lerp, params } from '../env.js';
-import { palettes } from './palette.js';
 import { createBackdrop } from './backdrop.js';
 import { createLiquid } from './liquid.js';
 import { createPost } from './post.js';
@@ -23,28 +22,28 @@ async function settle(gl) {
 }
 
 // A small photographic studio, used only for reflections: soft boxes above and beside a green room.
-// Each theme's reflections are made once and kept, so switching themes is instant.
 function createStudio(renderer) {
-  const parts = [ // geometry, light theme [colour, power], dark theme [colour, power], position
-    [new THREE.SphereGeometry(20, 24, 16), ['#a9b996', 1], ['#1d3021', 1], [0, 0, 0.01]],
-    [new THREE.PlaneGeometry(9, 5), ['#fbfdf0', 6], ['#fbfdf0', 5], [-2, 9, 3]],
-    [new THREE.PlaneGeometry(2.2, 9), ['#fbfdf0', 7], ['#fbfdf0', 6], [-9, 2, 4]],
-    [new THREE.PlaneGeometry(1.2, 7), ['#e9f2d6', 4], ['#e9f2d6', 3], [9, 1, 3]],
-    [new THREE.PlaneGeometry(7, 4), ['#d9e6c4', 2.4], ['#d9e6c4', 1.4], [2, 2, -10]],
-    [new THREE.PlaneGeometry(12, 12), ['#4f6a4d', 1], ['#0a120c', 1], [0, -9, 0]],
-    [new THREE.PlaneGeometry(1.6, 8), ['#3f573d', 1], ['#0a120c', 1], [6, 0, 7]],
+  const parts = [ // geometry, [colour, power], position
+    [new THREE.SphereGeometry(20, 24, 16), ['#1d3021', 1], [0, 0, 0.01]],
+    [new THREE.PlaneGeometry(9, 5), ['#fbfdf0', 5], [-2, 9, 3]],
+    [new THREE.PlaneGeometry(2.2, 9), ['#fbfdf0', 6], [-9, 2, 4]],
+    [new THREE.PlaneGeometry(1.2, 7), ['#e9f2d6', 3], [9, 1, 3]],
+    [new THREE.PlaneGeometry(7, 4), ['#d9e6c4', 1.4], [2, 2, -10]],
+    [new THREE.PlaneGeometry(12, 12), ['#0a120c', 1], [0, -9, 0]],
+    [new THREE.PlaneGeometry(1.6, 8), ['#0a120c', 1], [6, 0, 7]],
   ];
   const room = new THREE.Scene();
-  const meshes = parts.map(([geometry, , , position]) => {
+  const meshes = parts.map(([geometry, [hex, power], position]) => {
     const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+    mesh.material.color.set(hex).multiplyScalar(power);
     mesh.position.set(...position);
     mesh.lookAt(0, 0, 0);
     room.add(mesh);
     return mesh;
   });
   const pmrem = new THREE.PMREMGenerator(renderer);
-  let made = {};
-  const clear = () => { Object.values(made).forEach((map) => map.dispose()); made = {}; };
+  let made = null;
+  const clear = () => { made?.dispose(); made = null; };
   return {
     // A rehearsal: every draw becomes a background shader compile, so the real one never freezes the page.
     async prepare() {
@@ -56,12 +55,9 @@ function createStudio(renderer) {
       await Promise.all(waiting);
       rehearsal.dispose();
     },
-    texture(name) {
-      if (!made[name]) {
-        meshes.forEach((mesh, i) => { const [hex, power] = parts[i][name === 'dark' ? 2 : 1]; mesh.material.color.set(hex).multiplyScalar(power); });
-        made[name] = pmrem.fromScene(room, 0.03);
-      }
-      return made[name].texture;
+    texture() {
+      made ||= pmrem.fromScene(room, 0.03);
+      return made.texture;
     },
     clear,
     dispose() { clear(); pmrem.dispose(); meshes.forEach((mesh) => { mesh.geometry.dispose(); mesh.material.dispose(); }); },
@@ -76,25 +72,23 @@ export async function startScene({ canvas, still, debug, setMode }) {
   const gl = renderer.getContext();
   await settle(gl);
   const root = document.documentElement;
-  const themeName = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
   let tierIndex = firstTier(gl, params.get('tier'));
   let frames = still; // still frames instead of a loop
   let disposed = false;
-  let ready = false; // visitors can scroll, point and switch themes while the scene is still loading
-  let themed = '';
+  let ready = false; // visitors can scroll while the scene is still loading
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-  const key = new THREE.DirectionalLight(0xfffdf0, 2.2);
+  const key = new THREE.DirectionalLight(0xfffdf0, 1.1);
   key.position.set(-4, 6, 5);
-  const fill = new THREE.DirectionalLight(0xdcebc8, 0.7);
+  const fill = new THREE.DirectionalLight(0xdcebc8, 0.5);
   fill.position.set(5, 1, -3);
   scene.add(key, fill);
   const warmLight = new THREE.Color(0xffe9bd);
 
   const { create } = await import(config.centrepiece);
   await breathe();
-  const centre = create({ tier: tiers[tierIndex], theme: themeName(), renderer });
+  const centre = create({ tier: tiers[tierIndex], renderer });
   const backdrop = createBackdrop();
   const liquid = createLiquid(tiers[tierIndex]);
   const post = createPost();
@@ -103,17 +97,7 @@ export async function startScene({ canvas, still, debug, setMode }) {
   await breathe();
 
   const studio = createStudio(renderer);
-  const setTheme = () => {
-    const name = themeName();
-    const p = palettes[name];
-    themed = name;
-    scene.environment = studio.texture(name);
-    key.intensity = name === 'dark' ? 1.1 : 2;
-    fill.intensity = name === 'dark' ? 0.5 : 0.7;
-    [backdrop, liquid].forEach((part) => part.setTheme(p, name));
-    centre.setTheme(name);
-    post.setTheme(p, name);
-  };
+  [backdrop, liquid, post].forEach((part) => part.paint());
 
   const resize = () => {
     const tier = tiers[tierIndex];
@@ -227,7 +211,6 @@ export async function startScene({ canvas, still, debug, setMode }) {
   function wake() {
     if (raf || !ready || disposed || frames) return;
     if (document.hidden) { stop('hidden'); return; }
-    if (story.covered(window.scrollY)) { stop('covered'); return; }
     root.dataset.loop = 'running';
     raf = requestAnimationFrame(loop);
   }
@@ -249,7 +232,6 @@ export async function startScene({ canvas, still, debug, setMode }) {
   const listen = (target, type, fn, options) => { target.addEventListener(type, fn, options); on.push(() => target.removeEventListener(type, fn, options)); };
   listen(window, 'scroll', () => (frames ? showFrame() : input()), { passive: true });
   listen(document, 'visibilitychange', () => { if (document.hidden) stop('hidden'); else input(); });
-  listen(window, 'themechange', () => { if (!ready) return; setTheme(); if (frames) draw(0.016); else input(); });
   let resizeTimer = 0;
   let width = 0, height = 0, pageHeight = 0;
   const observer = new ResizeObserver(() => {
@@ -264,7 +246,7 @@ export async function startScene({ canvas, still, debug, setMode }) {
     }, 80);
   });
   listen(canvas, 'webglcontextlost', (e) => { e.preventDefault(); stop('lost'); setMode('static'); });
-  listen(canvas, 'webglcontextrestored', () => { if (!ready) return; studio.clear(); setTheme(); setMode(frames ? 'frames' : 'live'); if (frames) draw(0.016); else input(); });
+  listen(canvas, 'webglcontextrestored', () => { if (!ready) return; studio.clear(); scene.environment = studio.texture(); setMode(frames ? 'frames' : 'live'); if (frames) draw(0.016); else input(); });
   listen(window, 'pagehide', (e) => { if (!e.persisted) dispose(); });
 
   function dispose() {
@@ -282,7 +264,7 @@ export async function startScene({ canvas, still, debug, setMode }) {
   // Shaders compile in the background while the still image is on screen.
   await studio.prepare();
   await settle(gl);
-  setTheme();
+  scene.environment = studio.texture();
   await settle(gl);
   applyTier();
   await breathe();
@@ -293,7 +275,6 @@ export async function startScene({ canvas, still, debug, setMode }) {
   if (disposed) return;
   await settle(gl);
   if (gl.isContextLost()) throw new Error('The graphics context was lost while loading.');
-  if (themed !== themeName()) setTheme();
   ready = true;
   draw(0.016);
   observer.observe(document.body);
