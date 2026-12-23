@@ -1,4 +1,4 @@
-// MakeForYou 2.0 entry point. Each feature lives in its own small module in js/.
+// MakeForYou 2.1 entry point. Each feature lives in its own small module in js/.
 import { initTheme } from './js/theme.js';
 import { initNav } from './js/nav.js';
 import { initScroll } from './js/scroll.js';
