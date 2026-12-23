@@ -15,14 +15,14 @@ const shot = (values) => ({ az: 0, el: 0.2, dist: 9, x: 0, y: 0, open: shut, liq
 
 const wide = {
   hero: shot({ az: -1.2, el: 0.16, dist: 8.6, x: 0.23, y: 0.015, spin: 1, clear: -0.92 }),
-  studio: shot({ az: -0.7, el: 0.3, dist: 8.2, x: -0.29, y: -0.02, open: [0.16, 0.1, 0.14, 0.08], orbit: 0.7, clear: 0.95, spin: 1 }),
+  studio: shot({ az: -0.7, el: 0.3, dist: 8.2, x: 0.24, y: -0.02, open: [0.16, 0.1, 0.14, 0.08], orbit: 0.7, clear: 0.95, spin: 1 }),
   servicesIntro: shot({ az: -0.55, el: 0.34, dist: 10, x: 0.24, y: 0.03, open: [0.14, 0.14, 0.14, 0.14], liquid: 0.8, clear: -0.9 }),
   service: (i) => shot({ az: Q * i - 0.32, el: 0.6, dist: 12, x: 0.225, y: 0.14, open: [0, 1, 2, 3].map((k) => (k === i ? 0.97 : 0.1)), liquid: 0.55, orbit: 0.5, clear: -0.95, float: 0.6 }),
-  work: shot({ az: Q * 4, el: 0.25, dist: 22, x: 0, y: -0.12, liquid: 0.4, orbit: 0.4, dim: 0.92 }),
-  manifesto: shot({ az: Q * 4.4, el: 0.2, dist: 9, x: 0, y: 0, open: [0.12, 0.12, 0.12, 0.12] }),
-  processIntro: shot({ az: Q * 4.5, el: 0.16, dist: 14, x: 0, y: -0.05, liquid: 0.4, orbit: 0.4, dim: 0.88 }),
-  stage: (i) => shot({ az: Q * (4.6 + i * 0.35), el: [0.14, 0.24, 0.42, 0.66][i], dist: [9.6, 11.4, 14.6, 17.5][i], x: 0, y: [0, 0.01, 0.05, 0.06][i], open: Array(4).fill([0.02, 0.3, 0.6, 0.98][i]), liquid: 0.5, orbit: 0.4, float: 0.7, clear: 2 }),
-  contact: shot({ az: Q * 6, el: 0.24, dist: 17.5, x: -0.02, y: 0.1, open: [0.2, 0.2, 0.2, 0.2], liquid: 0.4, orbit: 0.3, dim: 0.3, float: 0.5, clear: 0 }),
+  work: shot({ az: Q * 4, el: 0.25, dist: 22, x: 0.18, y: -0.12, liquid: 0.4, orbit: 0.4, dim: 0.92 }),
+  manifesto: shot({ az: Q * 4.4, el: 0.2, dist: 10, x: 0.2, y: 0, open: [0.12, 0.12, 0.12, 0.12] }),
+  processIntro: shot({ az: Q * 4.5, el: 0.16, dist: 16, x: 0.2, y: -0.05, liquid: 0.4, orbit: 0.4, dim: 0.88 }),
+  stage: (i) => shot({ az: Q * (4.6 + i * 0.35), el: [0.14, 0.24, 0.42, 0.66][i], dist: [9.6, 11.4, 14.6, 17.5][i], x: 0.2, y: [0, 0.01, 0.05, 0.06][i], open: Array(4).fill([0.02, 0.3, 0.6, 0.98][i]), liquid: 0.5, orbit: 0.4, float: 0.7, clear: 2 }),
+  contact: shot({ az: Q * 6, el: 0.24, dist: 16, x: 0.2, y: 0.1, open: [0.98, 0.98, 0.98, 0.98], liquid: 0.4, orbit: 0.3, dim: 0.3, float: 0.5, clear: 0 }),
 };
 const narrow = {
   hero: shot({ ...wide.hero, dist: 15, x: 0.03, y: 0.235, clear: 0, hush: 1 }),
