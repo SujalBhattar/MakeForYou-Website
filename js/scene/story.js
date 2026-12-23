@@ -10,20 +10,22 @@ import { clamp, lerp, smooth } from '../env.js';
 //   clear           keeps ribbons off the text: -1 clears the left side, 1 the right, 2 both
 //   hush            keeps ribbons off the lower half, where phones carry the text
 //   float           share of idle turning, floating and breathing
-// On wide screens the seed stays to the right of the words; only the closing shot brings it to the centre.
+// The words may cross the whole page, so the seed moves with the layout: right of the words where there is room,
+// in the middle behind the service cards and the steps, and in full bloom above the name at the end.
 const Q = Math.PI / 2;
 const all = (v) => [v, v, v, v];
 const shot = (values) => ({ az: 0, el: 0.2, dist: 9, x: 0.25, y: 0, open: all(0.1), liquid: 0.6, orbit: 0.5, dim: 0, clear: -0.95, float: 1, hush: 0, warm: 0, ...values });
 
 const wide = {
-  hero: shot({ az: -1.2, el: 0.18, dist: 9.6, x: 0.235, open: [0.36, 0.24, 0.32, 0.2], liquid: 0.9, orbit: 0.9, clear: -0.92 }),
-  studio: shot({ az: -0.9, el: 0.28, dist: 9.6, open: [0.42, 0.3, 0.38, 0.26], warm: 0.15 }),
-  servicesIntro: shot({ az: -0.6, el: 0.36, dist: 10.5, open: all(0.28), warm: 0.25 }),
-  service: (i) => shot({ az: Q * i - 0.32, el: 0.58, dist: 12, y: 0.05, open: [0, 1, 2, 3].map((k) => (k === i ? 0.95 : k < i ? 0.42 : 0.14)), liquid: 0.45, orbit: 0.4, float: 0.6, warm: 0.3 + i * 0.05 }),
-  work: shot({ az: Q * 3.3, el: 0.3, dist: 18, x: 0.34, open: all(0.4), liquid: 0.3, orbit: 0.3, dim: 1, clear: 0, warm: 0.45 }),
+  hero: shot({ az: -1.2, el: 0.18, dist: 9.6, x: 0.28, open: [0.36, 0.24, 0.32, 0.2], liquid: 0.9, orbit: 0.9, clear: -0.92 }),
+  studio: shot({ az: -0.9, el: 0.28, dist: 9.6, x: 0.29, open: [0.42, 0.3, 0.38, 0.26], warm: 0.15 }),
+  servicesIntro: shot({ az: 0, el: 0.36, dist: 10.5, x: 0, y: -0.06, open: all(0.28), clear: 0, warm: 0.25 }),
+  // `row` lists the services side by side in one row of cards; their petals open together and face the camera
+  service: (row) => shot({ az: (Q * (row[0] + row.at(-1))) / 2, el: 0.62, dist: 10.5, x: 0, y: 0, open: [0, 1, 2, 3].map((k) => (row.includes(k) ? 0.95 : k < row[0] ? 0.6 : 0.2)), liquid: 0.45, orbit: 0.4, clear: 0, float: 0.6, warm: 0.3 + row[0] * 0.05 }),
+  work: shot({ az: Q * 3.3, el: 0.3, dist: 18, x: 0.34, open: all(0.4), liquid: 0.3, orbit: 0.3, dim: 0.86, clear: 0, warm: 0.45 }),
   manifesto: shot({ az: Q * 3.55, el: 0.26, dist: 10, open: all(0.3), warm: 0.5 }),
-  processIntro: shot({ az: Q * 3.75, el: 0.24, dist: 11, open: all(0.28), liquid: 0.45, warm: 0.55 }),
-  stage: (i) => shot({ az: Q * (3.85 + i * 0.16), el: [0.26, 0.34, 0.44, 0.54][i], dist: [10.5, 11.2, 12.4, 13.4][i], open: all([0.36, 0.52, 0.68, 0.8][i]), liquid: 0.45, float: 0.7, warm: 0.6 + i * 0.06 }),
+  processIntro: shot({ az: Q * 3.75, el: 0.24, dist: 11, x: 0.24, y: -0.1, open: all(0.28), liquid: 0.45, warm: 0.55 }),
+  stage: (i) => shot({ az: Q * (3.85 + i * 0.16), el: [0.26, 0.34, 0.44, 0.54][i], dist: [10.5, 10.8, 11.4, 12][i], x: 0, open: all([0.36, 0.52, 0.68, 0.8][i]), liquid: 0.45, clear: 0, float: 0.7, warm: 0.6 + i * 0.06 }),
   contact: shot({ az: Q * 4.6, el: 0.4, dist: 17, x: 0, y: 0.08, open: all(0.84), liquid: 0.3, orbit: 0.3, dim: 0.72, clear: 0, float: 0.5, warm: 0.85 }),
   finale: shot({ az: Q * 4.5 + 0.78, el: 0.72, dist: 16, x: 0, y: 0.17, open: all(1), liquid: 0.5, orbit: 0.6, clear: 0, float: 0.8, warm: 1 }),
 };
@@ -33,13 +35,13 @@ const narrow = {
   hero: shot({ ...wide.hero, dist: 21, x: 0.03, y: 0.27, clear: 0, hush: 1 }),
   studio: aside(wide.studio),
   servicesIntro: aside(wide.servicesIntro),
-  service: (i) => aside(wide.service(i), { dim: 0.66 }),
-  work: aside(wide.work, { dim: 1 }),
+  service: (row) => aside(wide.service(row), { dim: 0.66 }),
+  work: aside(wide.work, { dim: 0.92 }),
   manifesto: aside(wide.manifesto),
   processIntro: aside(wide.processIntro),
   stage: (i) => aside(wide.stage(i), { dim: 0.68 }),
   contact: aside(wide.contact, { dim: 0.88 }),
-  finale: shot({ ...wide.finale, dist: 20, y: 0.16 }),
+  finale: wide.finale,
 };
 
 const blendShots = (a, b, t) => {
@@ -51,10 +53,8 @@ const blendShots = (a, b, t) => {
 export function createStory() {
   const find = (name) => document.querySelector(`[data-chapter="${name}"]`);
   const manifesto = find('manifesto');
-  const opaque = [...document.querySelectorAll('[data-opaque]')];
   let keys = [];
   let flood = [0, 0];
-  let covers = [];
   let words = [];
   const range = document.createRange();
 
@@ -67,7 +67,12 @@ export function createStory() {
     const box = (el) => { const b = el.getBoundingClientRect(); return { top: b.top + scrollY, bottom: b.bottom + scrollY, mid: b.top + scrollY + b.height / 2 }; };
     // Each key holds its shot from `from` to `to`, measured where the middle of the window sits on the page.
     const key = (at, hold, s) => ({ from: at - hold * vh, to: at + hold * vh, shot: s });
-    const services = [...document.querySelectorAll('.service')].map((el, i) => key(box(el).mid, 0.1, set.service(i)));
+    const rows = [];
+    document.querySelectorAll('.service').forEach((el, i) => {
+      const { mid } = box(el);
+      if (rows.length && Math.abs(rows.at(-1).mid - mid) < 9) rows.at(-1).cards.push(i); else rows.push({ mid, cards: [i] });
+    });
+    const services = rows.map((row) => key(row.mid, 0.1, set.service(row.cards)));
     const steps = [...document.querySelectorAll('.step')].map((el, i) => key(box(el).mid, 0.06, set.stage(i)));
     const work = box(find('work'));
     const contact = box(find('contact'));
@@ -82,22 +87,23 @@ export function createStory() {
       key(box(find('process').querySelector('.process-head')).mid, 0.05, set.processIntro),
       ...steps,
       key(Math.min(contact.mid, finale.top - vh * 0.5), 0.08, set.contact),
-      { from: finale.top, to: finale.bottom + vh * 9, shot: { ...set.finale } },
     ];
-    // Centre the open seed in whatever space is left above the signature at the very end of the page,
-    // and step back if that space is short, so the petals never cover the name.
-    const end = document.documentElement.scrollHeight - vh;
-    const top = Math.max(document.getElementById('header').offsetHeight, finale.top - end);
-    const room = Math.max(1, box(document.querySelector('.footer-mark')).top - end - top - 0.07 * vh);
-    const last = keys.at(-1).shot;
-    last.y = 0.5 - (top + room / 2) / vh;
-    last.dist = set.finale.dist * clamp((0.62 * vh) / room, 1, 2);
     if (back > 1) keys.forEach((k) => { k.shot = { ...k.shot, dist: k.shot.dist * back }; });
+    // The open seed fills the space above the name, its lowest petal tucked behind the letters: once when the
+    // closing view fills the window, and again at the very end of the page, when the footer has pushed it up.
+    const mark = box(document.querySelector('.footer-mark'));
+    const close = (scroll) => {
+      const top = Math.max(document.getElementById('header').offsetHeight, finale.top - scroll);
+      const bottom = mark.top - scroll + (mark.bottom - mark.top) * 0.24;
+      const room = Math.max(0.2 * vh, bottom - top);
+      return { ...set.finale, y: 0.5 - (top + room / 2) / vh, dist: Math.max((8 * vh) / room, (12.5 * vh) / innerWidth) };
+    };
+    const full = finale.bottom - vh, end = document.documentElement.scrollHeight - vh;
+    keys.push(key(full + vh / 2, 0.02, close(full)), { from: end + vh / 2, to: end + vh * 9, shot: close(end) });
     const m = box(manifesto);
     flood = [m.top, m.bottom];
-    covers = opaque.map(box);
     // Every line of text that sits directly on the scene. post.js lays a soft mist behind the ones on screen.
-    words = [...document.querySelectorAll('main :is(.kicker,h1,h2,h3,p,.link,li):not(.manifesto *,.form *,.project-art *,.growing,.methods li,.step),.marquee,.methods a')]
+    words = [...document.querySelectorAll('main :is(.kicker,h1,h2,h3,p,.link,li):not(.manifesto *,.form *,.project-art *,.growing,.methods li,.service *,.step),.marquee,.methods a,.footer-top>*,.footer-end')]
       .map((el) => {
         range.selectNodeContents(el.querySelector(':scope > [aria-hidden=true]:not(svg)') || el);
         const b = range.getBoundingClientRect();
@@ -135,6 +141,5 @@ export function createStory() {
       }
       return n;
     },
-    covered: (scroll) => covers.some((c) => c.top <= scroll && c.bottom >= scroll + innerHeight),
   };
 }

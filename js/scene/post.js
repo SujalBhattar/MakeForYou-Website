@@ -1,9 +1,10 @@
 import * as THREE from '../../vendor/three-0.188.0/three.module.min.js';
 import { noise } from './glsl.js';
+import { palette as p } from './palette.js';
 
 // The last pass: the liquid that floods the manifesto,
 // a soft mist behind text so it stays readable while the scene passes under it, and output to the screen.
-const MAX_WORDS = 14;
+const MAX_WORDS = 20;
 
 export function createPost() {
   const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
@@ -12,13 +13,13 @@ export function createPost() {
     uniforms: {
       uScene: { value: target.texture }, uAspect: { value: 1 }, uHeight: { value: 1 }, uTime: { value: 0 },
       uFlood: { value: new THREE.Vector2(-9, -9) }, uDim: { value: 0 },
-      uWords: { value: Array.from({ length: MAX_WORDS }, () => new THREE.Vector4()) }, uWordCount: { value: 0 }, uDark: { value: 0 }, uMist: { value: new THREE.Color() },
+      uWords: { value: Array.from({ length: MAX_WORDS }, () => new THREE.Vector4()) }, uWordCount: { value: 0 }, uMist: { value: new THREE.Color() },
       uBg: { value: new THREE.Color() }, uBody: { value: new THREE.Color() }, uDeep: { value: new THREE.Color() }, uPale: { value: new THREE.Color() }, uEdge: { value: new THREE.Color() },
     },
     vertexShader: /* glsl */`varying vec2 vUv;void main(){vUv=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}`,
     fragmentShader: /* glsl */`
       varying vec2 vUv;uniform sampler2D uScene;uniform float uAspect,uHeight,uTime,uDim;uniform vec2 uFlood;
-      uniform vec4 uWords[${MAX_WORDS}];uniform int uWordCount;uniform float uDark;uniform vec3 uMist;uniform vec3 uBg,uBody,uDeep,uPale,uEdge;
+      uniform vec4 uWords[${MAX_WORDS}];uniform int uWordCount;uniform vec3 uMist;uniform vec3 uBg,uBody,uDeep,uPale,uEdge;
       ${noise}
       vec3 shoulder(vec3 c){return mix(c,.82+.18*(1.-exp(-(c-.82)/.18)),step(.82,c));}
       vec3 toSrgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));}
@@ -53,13 +54,13 @@ export function createPost() {
           if(i>=uWordCount)break;
           vec4 b=uWords[i];
           vec2 e=max(max(b.xy-p,p-b.zw),0.)*vec2(uAspect,1.)*uHeight;
-          open*=1.-.98*(1.-smoothstep(4.,64.,length(e)));
+          open*=1.-.98*(1.-smoothstep(2.,120.,length(e)));
         }
         c=mix(c,uBg,uDim*(1.-wet));
-        // Only pixels too light (dark theme) or too dark (light theme) for the text are softened.
+        // Only pixels too light for the text are softened.
         float light=dot(c,vec3(.2126,.7152,.0722));
-        float harm=mix(smoothstep(.72,.6,light),smoothstep(.03,.058,light),uDark);
-        c=mix(c,mix(uBg,uMist,uDark),(1.-open)*harm*(1.-wet));
+        float harm=smoothstep(.03,.058,light);
+        c=mix(c,uMist,(1.-open)*harm*(1.-wet));
         c=toSrgb(shoulder(c));
         c+=(hash31(vec3(gl_FragCoord.xy,uTime))-.5)/80.;
         gl_FragColor=vec4(c,1.);
@@ -75,8 +76,8 @@ export function createPost() {
   return {
     target,
     words: material.uniforms.uWords.value,
-    setTheme(p, name) {
-      u.uDark.value = name === 'dark' ? 1 : 0; u.uMist.value.set(p.glow).multiplyScalar(0.62);
+    paint() {
+      u.uMist.value.set(p.glow).multiplyScalar(0.62);
       u.uBg.value.set(p.bg); u.uBody.value.set(p.flood); u.uDeep.value.set(p.floodDeep); u.uPale.value.set(p.floodLight); u.uEdge.value.set(p.floodEdge);
     },
     prepare: (renderer) => renderer.compileAsync(scene, camera),

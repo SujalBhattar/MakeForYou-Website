@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three-0.188.0/three.module.min.js';
-import { palettes } from './palette.js';
+import { palette as p } from './palette.js';
 import { drawPage } from './pages.js';
 
 // The Seed: a glass bud whose shell is four petals, one per service. Each inner surface is a small lit screen.
@@ -96,7 +96,7 @@ function gridNormals(geometry, nu, nv, flip) {
   geometry.attributes.normal.needsUpdate = true;
 }
 
-export function create({ tier, theme }) {
+export function create({ tier }) {
   const object = new THREE.Group();
   const petals = [];
   const textures = [0, 1, 2, 3].map((i) => {
@@ -164,15 +164,12 @@ export function create({ tier, theme }) {
   };
 
   let refracts = true;
-  let themeNow = theme;
-  const setTheme = (name) => {
-    themeNow = name;
-    const p = palettes[name];
+  const paint = () => {
     glass.color.set(refracts ? p.glass : p.frost); glass.attenuationColor.set(p.attenuation);
     glass.envMapIntensity = p.env * (refracts ? 1.25 : 0.8);
     kernelMaterial.color.set(refracts ? p.kernel : p.frostKernel); kernelMaterial.emissive.copy(kernelMaterial.color); kernelMaterial.userData = { power: p.kernelPower, color: kernelMaterial.color.clone() };
     kernelMaterial.envMapIntensity = p.env;
-    screens.forEach((m) => { m.userData.power = p.screenPower; m.envMapIntensity = p.env * 0.45; m.color.setScalar(name === 'dark' ? 0.34 : 0.62); });
+    screens.forEach((m) => { m.userData.power = p.screenPower; m.envMapIntensity = p.env * 0.45; m.color.setScalar(0.34); });
     last = null;
   };
   const setTier = (next) => {
@@ -185,7 +182,7 @@ export function create({ tier, theme }) {
     glass.customProgramCacheKey = () => (real ? 'glass' : 'frost');
     glass.needsUpdate = true;
     build(next.grid);
-    setTheme(themeNow);
+    paint();
   };
   setTier(tier);
 
@@ -207,7 +204,6 @@ export function create({ tier, theme }) {
     kernelMaterial.color.copy(kernelMaterial.userData.color).multiplyScalar(1 - 0.18 * Math.min(1, state.widest));
     screens.forEach((m, i) => { m.emissiveIntensity = m.userData.power * (0.75 + 0.5 * state.open[i]); const f = Math.min(1, state.open[i] * 1.5); m.userData.focus.value = 0.12 + 0.88 * f * f; });
     },
-    setTheme,
     setTier,
     dispose() {
       petals.forEach((p) => { p.outer.dispose(); p.inner.dispose(); });

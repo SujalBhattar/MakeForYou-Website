@@ -1,5 +1,6 @@
 import * as THREE from '../../vendor/three-0.188.0/three.module.min.js';
 import { noise } from './glsl.js';
+import { palette as p } from './palette.js';
 
 // The page colour with slow light falling through leaves, plus the shadow and caustics under the centrepiece.
 export function createBackdrop() {
@@ -7,21 +8,21 @@ export function createBackdrop() {
     depthTest: false, depthWrite: false,
     uniforms: {
       uBg: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() }, uShade: { value: new THREE.Color() },
-      uTime: { value: 0 }, uAspect: { value: 1 }, uSeed: { value: new THREE.Vector2() }, uAmount: { value: 1 }, uDark: { value: 0 },
+      uTime: { value: 0 }, uAspect: { value: 1 }, uSeed: { value: new THREE.Vector2() }, uAmount: { value: 1 },
     },
     vertexShader: /* glsl */`varying vec2 vP;void main(){vP=position.xy;gl_Position=vec4(position.xy,1.,1.);}`,
     fragmentShader: /* glsl */`
-      varying vec2 vP;uniform vec3 uBg,uGlow,uShade;uniform float uTime,uAspect,uAmount,uDark;uniform vec2 uSeed;
+      varying vec2 vP;uniform vec3 uBg,uGlow,uShade;uniform float uTime,uAspect,uAmount;uniform vec2 uSeed;
       ${noise}
       void main(){
         vec2 p=vP*vec2(uAspect,1.);
         vec2 q=vec2(p.x*.82+p.y*.57,-p.x*.57+p.y*.82);
         float leaves=vnoise(vec3(q.x*.55,q.y*1.25,uTime*.05))*.65+vnoise(vec3(q.x*1.3+7.,q.y*2.4,uTime*.07))*.35;
         float dapple=smoothstep(-.35,.6,leaves);
-        float halo=exp(-dot(p-uSeed,p-uSeed)*mix(1.15,.9,uDark));
+        float halo=exp(-dot(p-uSeed,p-uSeed)*.9);
         vec3 c=uBg;
-        c=mix(c,uShade,(1.-dapple)*mix(.2,.5,uDark)*uAmount);
-        c=mix(c,uGlow,(halo*mix(.75,.85,uDark)+dapple*mix(.12,.1,uDark))*uAmount);
+        c=mix(c,uShade,(1.-dapple)*.5*uAmount);
+        c=mix(c,uGlow,(halo*.85+dapple*.1)*uAmount);
         gl_FragColor=vec4(c,1.);
       }`,
   });
@@ -59,9 +60,8 @@ export function createBackdrop() {
 
   return {
     objects: [skyMesh, groundMesh],
-    setTheme(p, name) {
+    paint() {
       sky.uniforms.uBg.value.set(p.bg); sky.uniforms.uGlow.value.set(p.glow); sky.uniforms.uShade.value.set(p.shade);
-      sky.uniforms.uDark.value = name === 'dark' ? 1 : 0;
       ground.uniforms.uShadow.value.set(p.shadow); ground.uniforms.uCaustic.value.set(p.caustic);
       ground.uniforms.uShadowPower.value = p.shadowPower; ground.uniforms.uCausticPower.value = p.causticPower;
     },
