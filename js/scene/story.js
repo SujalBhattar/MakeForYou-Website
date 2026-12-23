@@ -25,10 +25,10 @@ const wide = {
   contact: shot({ az: Q * 6, el: 0.24, dist: 16, x: 0.2, y: 0.1, open: [0.98, 0.98, 0.98, 0.98], liquid: 0.4, orbit: 0.3, dim: 0.3, float: 0.5, clear: 0 }),
 };
 const narrow = {
-  hero: shot({ ...wide.hero, dist: 15, x: 0.03, y: 0.235, clear: 0, hush: 1 }),
-  studio: shot({ ...wide.studio, dist: 15, x: -0.04, y: 0.23, clear: 0, hush: 1 }),
-  servicesIntro: shot({ ...wide.servicesIntro, dist: 13, x: 0, y: 0.2, clear: 0, dim: 0.85, hush: 1 }),
-  service: (i) => shot({ ...wide.service(i), az: Q * i - 0.15, dist: 18.5, x: 0, y: 0.26, clear: 0, liquid: 0.4, hush: 1 }),
+  hero: shot({ ...wide.hero, dist: 15, x: 0.1, y: 0.235, clear: 0, hush: 1 }),
+  studio: shot({ ...wide.studio, dist: 15, x: 0.1, y: 0.23, clear: 0, hush: 1 }),
+  servicesIntro: shot({ ...wide.servicesIntro, dist: 13, x: 0.1, y: 0.2, clear: 0, dim: 0.85, hush: 1 }),
+  service: (i) => shot({ ...wide.service(i), az: Q * i - 0.15, dist: 18.5, x: 0.1, y: 0.26, clear: 0, liquid: 0.4, hush: 1 }),
   work: shot({ ...wide.work, dist: 26, dim: 0.93 }),
   manifesto: shot({ ...wide.manifesto, dist: 12 }),
   processIntro: shot({ ...wide.processIntro, dist: 22, y: 0.1, dim: 0.92 }),
