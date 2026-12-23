@@ -7,6 +7,6 @@ export const config = {
   // and point this at it. js/scene/seed.js is the reference. The path is relative to js/scene/.
   centrepiece: './seed.js',
 
-  // Seconds without scrolling or pointer movement before the scene settles and stops rendering.
+  // Seconds without scrolling before the scene settles and stops rendering.
   idleAfter: 14,
 };
