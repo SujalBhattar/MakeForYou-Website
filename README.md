@@ -24,15 +24,15 @@ Then visit http://localhost:8000.
 | `style.css` | All styling. Colours, type, spacing and motion are tokens at the top |
 | `script.js` | Starts the modules in `js/` |
 | `js/config.js` | Site settings: contact email, 3D centrepiece, idle time |
-| `js/scene-init.js` | Marks the 3D scene as loading before the first paint |
-| `js/nav.js`, `js/scroll.js`, `js/reveal.js`, `js/wordmark.js`, `js/form.js` | Menu, scrolling, reveals, closing wordmark, enquiry form |
+| `js/theme-init.js`, `js/theme.js` | Light and dark theme, remembered between visits |
+| `js/nav.js`, `js/scroll.js`, `js/reveal.js`, `js/form.js`, `js/cursor.js` | Menu, scrolling, reveals, enquiry form, gravity cursor |
 | `js/scene/` | The 3D scene, loaded after the page is ready |
 | `assets/` | Fonts and images |
 | `vendor/` | Third-party code and licences |
 | `vercel.json` | Security headers and caching for Vercel |
 | `robots.txt`, `sitemap.xml`, `og-image.jpg` | Search and sharing |
 
-Inside `js/scene/`: `boot.js` decides whether 3D can run, `index.js` runs the loop, `story.js` holds the camera position for each section, `seed.js` and `pages.js` build the Seed, `liquid.js` the ribbons, `backdrop.js` the light and shadow, `post.js` the rising liquid and the mist behind text, `palette.js` the colours, and `quality.js` the quality tiers.
+Inside `js/scene/`: `boot.js` decides whether 3D can run, `index.js` runs the loop, `story.js` holds the camera position for each section, `seed.js` and `pages.js` build the Seed, `liquid.js` the ribbons, `backdrop.js` the light and shadow, `post.js` the pointer lens and the rising liquid, `palette.js` the colours, and `quality.js` the quality tiers.
 
 ## Common changes
 
@@ -56,6 +56,7 @@ Add `?debug` to the address to see frames per second, frame time and quality tie
 ## Credits
 
 - [Three.js](https://threejs.org/) 0.188.0, MIT. `three.module.min.js` is the official `three` npm package, minified once with esbuild.
+- The headline letter physics are ported from Text Repel by [Componentry](https://github.com/harshjdhv/componentry), MIT.
 - [Fraunces](https://github.com/undercasetype/Fraunces) and [Outfit](https://github.com/Outfitio/Outfit-Fonts), SIL Open Font License 1.1, reduced to the characters this site uses.
 
 Built by [Sujal Bhattar](https://github.com/SujalBhattar).

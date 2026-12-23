@@ -61,9 +61,6 @@ export function initScroll() {
   progress.setAttribute('aria-hidden', 'true');
   document.body.append(progress);
 
-  const frame = document.querySelector('.project-mfy .project-art');
-  const picture = frame.firstElementChild;
-
   let queued = false;
   const update = () => {
     queued = false;
@@ -77,9 +74,6 @@ export function initScroll() {
         const seen = (innerHeight - box.top) / (innerHeight + box.height);
         track.style.transform = `translate3d(${(-seen * track.scrollWidth) / 3}px,0,0)`;
       }
-      // The studio's own picture drifts a little inside its frame. The screenshot beside it stays still: it must not be cropped.
-      const { top, bottom, height } = frame.getBoundingClientRect();
-      if (bottom > 0 && top < innerHeight) picture.style.translate = `0 ${((innerHeight - top) / (innerHeight + height) - 0.5) * 7}%`;
     }
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
