@@ -25,7 +25,7 @@ Then visit http://localhost:8000.
 | `script.js` | Starts the modules in `js/` |
 | `js/config.js` | Site settings: contact email, 3D centrepiece, idle time |
 | `js/scene-init.js` | Marks the 3D scene as loading before the first paint |
-| `js/nav.js`, `js/scroll.js`, `js/reveal.js`, `js/form.js` | Menu, scrolling, reveals, enquiry form |
+| `js/nav.js`, `js/scroll.js`, `js/reveal.js`, `js/wordmark.js`, `js/form.js` | Menu, scrolling, reveals, closing wordmark, enquiry form |
 | `js/scene/` | The 3D scene, loaded after the page is ready |
 | `assets/` | Fonts and images |
 | `vendor/` | Third-party code and licences |

@@ -124,6 +124,7 @@ export async function startScene({ canvas, still, debug, setMode }) {
   // ---- one frame ----
   let shot = null;
   let pose = null; // set from the console with ?debug to compose a still
+  let trail = window.scrollY; // follows the page a moment later
   let time = 0, pace = 1, last = 0, raf = 0, lastInput = performance.now();
   const state = {
     time: 0, open: [0, 0, 0, 0], float: 1, bloom: 0, widest: 0,
@@ -141,6 +142,10 @@ export async function startScene({ canvas, still, debug, setMode }) {
     for (let i = 0; i < 4; i++) shot.open[i] = lerp(shot.open[i], goal.open[i], ease);
 
     time += dt * pace;
+    // The seed is further away than the words, so it lags a little behind a scroll and then floats back into place.
+    trail = frames ? scroll : lerp(trail, scroll, 1 - Math.exp(-dt * 5));
+    const drift = clamp((scroll - trail) / innerHeight, -1, 1) * 0.045;
+    const y = shot.y + drift;
     // The light travels from the upper left to the right as the story goes on, and warms a little.
     key.position.set(-4 + 7.5 * shot.warm, 6 - 1.5 * shot.warm, 5);
     key.color.set(0xfffdf0).lerp(warmLight, shot.warm);
@@ -151,7 +156,7 @@ export async function startScene({ canvas, still, debug, setMode }) {
     const az = shot.az;
     camera.position.set(Math.cos(az) * cosEl * shot.dist, Math.sin(shot.el) * shot.dist, Math.sin(az) * cosEl * shot.dist);
     camera.lookAt(0, 0, 0);
-    camera.setViewOffset(1000 * camera.aspect, 1000, -shot.x * 1000 * camera.aspect, shot.y * 1000, 1000 * camera.aspect, 1000);
+    camera.setViewOffset(1000 * camera.aspect, 1000, -shot.x * 1000 * camera.aspect, y * 1000, 1000 * camera.aspect, 1000);
     camera.updateMatrixWorld();
     camDir.copy(camera.position).normalize();
 
@@ -165,7 +170,7 @@ export async function startScene({ canvas, still, debug, setMode }) {
     const [floodTop, floodBottom] = frames ? [-9, -9] : story.flood(scroll);
     Object.assign(state, {
       time, float: frames ? 0 : shot.float, bloom: sum / 4, widest,
-      aspect: camera.aspect, height: innerHeight, shiftX: shot.x, shiftY: shot.y, presence: 1 - shot.dim * 0.6, liquid: shot.liquid, orbit: shot.orbit, clear: shot.clear, hush: shot.hush, dim: shot.dim,
+      aspect: camera.aspect, height: innerHeight, shiftX: shot.x, shiftY: y, presence: 1 - shot.dim * 0.6, liquid: shot.liquid, orbit: shot.orbit, clear: shot.clear, hush: shot.hush, dim: shot.dim,
       floodTop, floodBottom, words: pose ? 0 : story.words(scroll, post.words),
     });
     renderer.info.reset();
