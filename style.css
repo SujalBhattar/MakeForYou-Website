@@ -215,11 +215,11 @@ html:not([data-scene]) :is(.theme-toggle,.menu-button){display:none}
 .work-head .large{margin-top:.75rem;color:var(--text-soft)}
 .project{position:relative;display:block}
 .work>.project-academy{grid-column:1/8}
-.work>.project-mfy{grid-column:8/-1;margin-top:var(--s5)}
+.work>.project-mfy{grid-column:8/-1}
 .project-art{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:1.5rem;background:var(--surface);box-shadow:var(--shadow)}
 .project-art img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s var(--ease)}
 .work>.project-mfy{display:flex;flex-direction:column}
-.project-mfy .project-art{order:-1;aspect-ratio:4/3}
+.project-mfy .project-art{order:-1}
 .project:hover .project-art img{transform:scale(1.04)}
 .project .project-art img{filter:saturate(.82)}
 .project:is(:hover,:focus-visible) .project-art img{filter:none}
@@ -250,8 +250,8 @@ html:not([data-scene]) :is(.theme-toggle,.menu-button){display:none}
 .process{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s3);padding-block:var(--section) 0}
 .process-head{grid-column:1/7;display:grid;gap:var(--s2)}
 .process-head .large{max-width:34rem;color:var(--text-soft)}
-.steps{grid-column:1/7;grid-row:2;margin-top:var(--s4)}
-.step{display:grid;align-content:center;gap:.5rem;min-height:34vh;min-height:34svh;border-top:1px solid var(--surface-line)}
+.steps{grid-column:1/7;grid-row:2;margin-top:var(--s3)}
+.step{display:grid;gap:.4rem;padding-block:2.25rem;border-top:1px solid var(--surface-line)}
 .step h3{font-size:clamp(1.875rem,1.4rem + 1.5vw,2.75rem)}
 .step-name{font-weight:500;color:var(--accent)}
 .step p:last-child{color:var(--text-soft);max-width:28rem}
@@ -344,7 +344,7 @@ html.theme-fade,html.theme-fade :is(body,header,section,footer,form,input,select
   .service{max-width:none}
   .service+.service{margin-top:var(--s2)}
   .still-services,.still-process{display:none!important}
-  .step{min-height:0;padding-block:var(--s4)}
+  .step{padding-block:var(--s3)}
   .work>.project-academy,.work>.project-mfy{grid-column:1/-1}
   .work>.project-mfy{margin-top:var(--s5)}
   .manifesto .wrap{grid-template-columns:1fr}
