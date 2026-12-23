@@ -4,36 +4,42 @@ import { clamp, lerp, smooth } from '../env.js';
 //   az, el, dist    where the camera sits around the seed (radians, radians, units)
 //   x, y            where the seed lands on screen, as a share of width / height from the centre
 //   open            how far each of the four petals has opened
+//   warm            where the light comes from: 0 cool from the left, 1 warm from the right
 //   liquid, orbit   how much liquid is present and how strongly it circles the seed
 //   dim             fade toward the page colour, so content can lead
 //   clear           keeps ribbons off the text: -1 clears the left side, 1 the right, 2 both
 //   hush            keeps ribbons off the lower half, where phones carry the text
-//   spin, float     share of idle turning and floating
+//   float           share of idle turning, floating and breathing
+// On wide screens the seed stays to the right of the words; only the closing shot brings it to the centre.
 const Q = Math.PI / 2;
-const shut = [0.05, 0.05, 0.05, 0.05];
-const shot = (values) => ({ az: 0, el: 0.2, dist: 9, x: 0, y: 0, open: shut, liquid: 1, orbit: 1, dim: 0, clear: 0, spin: 0, float: 1, hush: 0, ...values });
+const all = (v) => [v, v, v, v];
+const shot = (values) => ({ az: 0, el: 0.2, dist: 9, x: 0.25, y: 0, open: all(0.1), liquid: 0.6, orbit: 0.5, dim: 0, clear: -0.95, float: 1, hush: 0, warm: 0, ...values });
 
 const wide = {
-  hero: shot({ az: -1.2, el: 0.16, dist: 8.6, x: 0.23, y: 0.015, spin: 1, clear: -0.92 }),
-  studio: shot({ az: -0.7, el: 0.3, dist: 8.2, x: -0.29, y: -0.02, open: [0.16, 0.1, 0.14, 0.08], orbit: 0.7, clear: 0.95, spin: 1 }),
-  servicesIntro: shot({ az: -0.55, el: 0.34, dist: 10, x: 0.24, y: 0.03, open: [0.14, 0.14, 0.14, 0.14], liquid: 0.8, clear: -0.9 }),
-  service: (i) => shot({ az: Q * i - 0.32, el: 0.6, dist: 12, x: 0.225, y: 0.14, open: [0, 1, 2, 3].map((k) => (k === i ? 0.97 : 0.1)), liquid: 0.55, orbit: 0.5, clear: -0.95, float: 0.6 }),
-  work: shot({ az: Q * 4, el: 0.25, dist: 22, x: 0, y: -0.12, liquid: 0.4, orbit: 0.4, dim: 0.92 }),
-  manifesto: shot({ az: Q * 4.4, el: 0.2, dist: 9, x: 0, y: 0, open: [0.12, 0.12, 0.12, 0.12] }),
-  processIntro: shot({ az: Q * 4.5, el: 0.16, dist: 14, x: 0, y: -0.05, liquid: 0.4, orbit: 0.4, dim: 0.88 }),
-  stage: (i) => shot({ az: Q * (4.6 + i * 0.35), el: [0.14, 0.24, 0.42, 0.66][i], dist: [9.6, 11.4, 14.6, 17.5][i], x: 0, y: [0, 0.01, 0.05, 0.06][i], open: Array(4).fill([0.02, 0.3, 0.6, 0.98][i]), liquid: 0.5, orbit: 0.4, float: 0.7, clear: 2 }),
-  contact: shot({ az: Q * 6, el: 0.24, dist: 17.5, x: -0.02, y: 0.1, open: [0.2, 0.2, 0.2, 0.2], liquid: 0.4, orbit: 0.3, dim: 0.3, float: 0.5, clear: 0 }),
+  hero: shot({ az: -1.2, el: 0.18, dist: 9.6, x: 0.235, open: [0.36, 0.24, 0.32, 0.2], liquid: 0.9, orbit: 0.9, clear: -0.92 }),
+  studio: shot({ az: -0.9, el: 0.28, dist: 9.6, open: [0.42, 0.3, 0.38, 0.26], warm: 0.15 }),
+  servicesIntro: shot({ az: -0.6, el: 0.36, dist: 10.5, open: all(0.28), warm: 0.25 }),
+  service: (i) => shot({ az: Q * i - 0.32, el: 0.58, dist: 12, y: 0.05, open: [0, 1, 2, 3].map((k) => (k === i ? 0.95 : k < i ? 0.42 : 0.14)), liquid: 0.45, orbit: 0.4, float: 0.6, warm: 0.3 + i * 0.05 }),
+  work: shot({ az: Q * 3.3, el: 0.3, dist: 18, x: 0.34, open: all(0.4), liquid: 0.3, orbit: 0.3, dim: 0.86, clear: 0, warm: 0.45 }),
+  manifesto: shot({ az: Q * 3.55, el: 0.26, dist: 10, open: all(0.3), warm: 0.5 }),
+  processIntro: shot({ az: Q * 3.75, el: 0.24, dist: 11, open: all(0.28), liquid: 0.45, warm: 0.55 }),
+  stage: (i) => shot({ az: Q * (3.85 + i * 0.16), el: [0.26, 0.34, 0.44, 0.54][i], dist: [10.5, 11.2, 12.4, 13.4][i], open: all([0.36, 0.52, 0.68, 0.8][i]), liquid: 0.45, float: 0.7, warm: 0.6 + i * 0.06 }),
+  contact: shot({ az: Q * 4.6, el: 0.4, dist: 17, x: 0, y: 0.08, open: all(0.84), liquid: 0.3, orbit: 0.3, dim: 0.72, clear: 0, float: 0.5, warm: 0.85 }),
+  finale: shot({ az: Q * 4.5 + 0.78, el: 0.72, dist: 16, x: 0, y: 0.17, open: all(1), liquid: 0.5, orbit: 0.6, clear: 0, float: 0.8, warm: 1 }),
 };
+// Phones and narrow tablets: the seed opens the page, then steps back to the upper right, faded, so words lead.
+const aside = (s, values) => ({ ...s, x: 0.22, y: 0.17, dist: 17, dim: Math.max(s.dim, 0.74), clear: 0, liquid: 0.3, ...values });
 const narrow = {
-  hero: shot({ ...wide.hero, dist: 15, x: 0.03, y: 0.235, clear: 0, hush: 1 }),
-  studio: shot({ ...wide.studio, dist: 15, x: -0.04, y: 0.23, clear: 0, hush: 1 }),
-  servicesIntro: shot({ ...wide.servicesIntro, dist: 13, x: 0, y: 0.2, clear: 0, dim: 0.85, hush: 1 }),
-  service: (i) => shot({ ...wide.service(i), az: Q * i - 0.15, dist: 18.5, x: 0, y: 0.26, clear: 0, liquid: 0.4, hush: 1 }),
-  work: shot({ ...wide.work, dist: 26, dim: 0.93 }),
-  manifesto: shot({ ...wide.manifesto, dist: 12 }),
-  processIntro: shot({ ...wide.processIntro, dist: 22, y: 0.1, dim: 0.92 }),
-  stage: (i) => shot({ ...wide.stage(i), dist: [15, 16.5, 19, 22][i], y: 0.21, liquid: 0.4, clear: 0, hush: 1 }),
-  contact: shot({ ...wide.contact, dist: 24, y: 0.36, dim: 0.88 }),
+  hero: shot({ ...wide.hero, dist: 21, x: 0.03, y: 0.27, clear: 0, hush: 1 }),
+  studio: aside(wide.studio),
+  servicesIntro: aside(wide.servicesIntro),
+  service: (i) => aside(wide.service(i), { dim: 0.66 }),
+  work: aside(wide.work, { dim: 0.92 }),
+  manifesto: aside(wide.manifesto),
+  processIntro: aside(wide.processIntro),
+  stage: (i) => aside(wide.stage(i), { dim: 0.68 }),
+  contact: aside(wide.contact, { dim: 0.88 }),
+  finale: shot({ ...wide.finale, dist: 20, y: 0.16 }),
 };
 
 const blendShots = (a, b, t) => {
@@ -61,24 +67,32 @@ export function createStory() {
     const box = (el) => { const b = el.getBoundingClientRect(); return { top: b.top + scrollY, bottom: b.bottom + scrollY, mid: b.top + scrollY + b.height / 2 }; };
     // Each key holds its shot from `from` to `to`, measured where the middle of the window sits on the page.
     const key = (at, hold, s) => ({ from: at - hold * vh, to: at + hold * vh, shot: s });
-    const rest = innerWidth <= 960 ? 0.12 : 0; // on phones and tablets the text sits low in each row
-    const services = [...document.querySelectorAll('.service')].map((el, i) => key(box(el).mid + rest * vh, 0.2, set.service(i)));
-    const steps = [...document.querySelectorAll('.step')].map((el, i) => key(box(el).mid + rest * vh, 0.1, set.stage(i)));
+    const services = [...document.querySelectorAll('.service')].map((el, i) => key(box(el).mid, 0.1, set.service(i)));
+    const steps = [...document.querySelectorAll('.step')].map((el, i) => key(box(el).mid, 0.06, set.stage(i)));
     const work = box(find('work'));
     const contact = box(find('contact'));
+    const finale = box(find('finale'));
     keys = [
-      { from: 0, to: vh * 0.62, shot: set.hero },
-      key(box(find('studio')).mid, 0.15, set.studio),
-      key(box(document.querySelector('.services-head')).mid, 0.08, set.servicesIntro),
+      { from: 0, to: vh * 0.5, shot: set.hero },
+      key(box(find('studio')).mid, 0.08, set.studio),
+      key(box(document.querySelector('.services-head')).mid, 0.05, set.servicesIntro),
       ...services,
-      { from: work.top + vh * 0.3, to: work.bottom - vh * 0.1, shot: set.work },
-      key(box(manifesto).mid, 0.2, set.manifesto),
-      key(box(find('process').querySelector('.process-head')).mid, 0.3, set.processIntro),
+      { from: work.top + vh * 0.25, to: work.bottom - vh * 0.25, shot: set.work },
+      key(box(manifesto).mid, 0.08, set.manifesto),
+      key(box(find('process').querySelector('.process-head')).mid, 0.05, set.processIntro),
       ...steps,
-      { from: contact.top + vh * 0.35, to: contact.bottom + vh * 9, shot: { ...set.contact } },
+      key(Math.min(contact.mid, finale.top - vh * 0.5), 0.08, set.contact),
+      { from: finale.top, to: finale.bottom + vh * 9, shot: { ...set.finale } },
     ];
+    // Centre the open seed in whatever space is left above the signature at the very end of the page,
+    // and step back if that space is short, so the petals never cover the name.
+    const end = document.documentElement.scrollHeight - vh;
+    const top = Math.max(document.getElementById('header').offsetHeight, finale.top - end);
+    const room = Math.max(1, box(document.querySelector('.footer-mark')).top - end - top - 0.07 * vh);
+    const last = keys.at(-1).shot;
+    last.y = 0.5 - (top + room / 2) / vh;
+    last.dist = set.finale.dist * clamp((0.62 * vh) / room, 1, 2);
     if (back > 1) keys.forEach((k) => { k.shot = { ...k.shot, dist: k.shot.dist * back }; });
-    if (innerWidth < 1280 && !small) keys.at(-1).shot.dim = 0.85;
     const m = box(manifesto);
     flood = [m.top, m.bottom];
     covers = opaque.map(box);
