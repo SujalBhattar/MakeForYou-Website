@@ -69,6 +69,13 @@
   ]
 }
 </script>
+<style>
+  @keyframes typewriter { from { width: 0; } to { width: 100%; } }
+  .hero h1 { overflow: hidden; border-right: 2px solid currentColor; white-space: nowrap; animation: typewriter 3s steps(40) forwards; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero h1 { animation: none; border: none; white-space: normal; }
+  }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -102,8 +109,13 @@
 <section class="hero wrap" id="home" data-chapter="hero">
   <div class="hero-copy">
     <p class="kicker">Independent digital studio, made with intention</p>
-    <h1>Digital should<br>feel a little more<br><em>human.</em></h1>
+    <h1 style="line-height: 1.1;">Digital should<br>feel a little more<br><em>human.</em></h1>
     <p class="lede">We grow good ideas into thoughtful websites and digital experiences. Rooted in strategy. Made with feeling. Built for the real world.</p>
+    <div class="quick-facts" aria-label="Studio quick facts">
+      <div class="quick-fact"><span class="num">12</span>hours reply</div>
+      <div class="quick-fact"><span class="num">0</span>account managers</div>
+      <div class="quick-fact"><span class="num">1</span>pixel inspected</div>
+    </div>
     <div class="actions">
       <a class="button" href="#contact">Let's make something <svg class="icon"><use href="#i-out"/></svg></a>
       <a class="link" href="#work"><svg class="icon"><use href="#i-down"/></svg> Wander through our work</a>
