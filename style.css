@@ -454,20 +454,72 @@ html:not([data-scene]) .closing,[data-scene=static] .closing{min-height:0}
 /* Improve link readability without breaking layout */
 a:where(:not(.button)):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; text-decoration: underline; }
 
-/* Slightly more generous line‑height for body copy so it feels open */
-body { line-height: 1.6; }
+/* ---------- minimaluxe colour palette ----------
+   warm‑dark contrast, one sage family */
+:root{
+  --sage-1:#6b8c72;
+  --sage-2:#789575;
+  --sage-3:#8aa890;
+  --bg:#0d1210;
+  --surface:#141c17;
+  --surface-line:#1e2824;
+  --rule:color-mix(in srgb,var(--sage-2) 40%,transparent);
+  --text:#e8e8e4;
+  --text-soft:#aab7b0;
+  --accent:#a8c29f;
+  --button:#2a3028;
+  --button-hover:#3a403a;
+  --button-text:#f5f0eb;
+  --error:#e06c5c;
+  --focus:#dfe4c6;
+}
 
-/* Slight letter‑spacing for Fraunces display to tighten the rhythm */
- Fraunces MFY, .display-xl, .h2 { letter-spacing: -0.02em; }
+/* ---------- hand‑drawn text-shadow layer ----------
+   a subtle ink‑trap shadow that gives type a hand‑drawn feel */
+--text-shadow:0 1px 0 var(--sage-1), 
+              0 2px 2px rgba(0,0,0,.15), 
+              0 5px 5px rgba(0,0,0,.1);
+body, h1, h2, h3, h4, h5, h6{text-shadow: var(--text-shadow);}
+}
 
-/* Improve the “kicker” presentation */
-.kicker { letter-spacing: 0.15em; text-transform: uppercase; font-size: var(--t-small); }
+/* ---------- updated typography ----------
+   Fraunces variable‑axis optical sizing 
+   plus the hand‑drawn text-shadow above */
+.display-xl,.h2{letter-spacing:-.03em;} 
+.body-text{letter-spacing:0em;}
+.kicker{letter-spacing:0.15em;text-transform:uppercase;font-size:var(--t-small);}
+.service{will-change:box-shadow;transition:box-shadow .3s ease;}
 
-/* Service card hover already covered by .glow-fade above; keep the cards’
-   background from shifting when the shadow appears */
-.service { will-change: box-shadow; transition: box-shadow 0.3s ease; }
-/************* Motion and debug ************/
-/* Enable reduced-motion globally by setting html { animation-play-state: paused; }
-   on the <html> tag.  Never do this in production: it hides bugs and breaks
-   accessibility.  This is purely a dev‑debug tool.
-*/
+/* ---------- refined spacing & rhythm ----------
+   stepped gutters, slightly more generous line‑height */
+:root{
+  --s2:.9rem;--s3:1.4rem;--s4:2rem;--s5:3.5rem;
+  --section:clamp(3rem,5vw,5.5rem);
+  --after-head:clamp(1.2rem,2vw,2.5rem);
+  --col:clamp(1rem,1.8vw,2rem);
+  --gutter:clamp(1rem,4vw,4.5rem);
+  --header-h:4.5rem;
+  --page:120rem;
+  --r-small:.5rem;--r-large:1.5rem;--r-round:98rem;
+  --shadow:0 1.5rem 4rem -1rem rgb(0 0 0/.6);
+}
+body{line-height:1.5}
+
+/* ---------- focus + link readability */
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+a:where(:not(.button)):focus-visible{outline:2px solid var(--focus);outline-offset:2px;text-decoration:underline;}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.service:focus-visible{border-color:var(--focus);outline:none}
+
+/* ---------- reduced‑motion overrides */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .scene{transition-duration:.25s!important}
+  .project:hover .project-art img,.link:hover .icon,.button:hover .icon{transform:none!important}
+  .button:hover,.service:hover,.methods a:hover{translate:none!important}
+}
+
+/* ---------- that's all, folks ----------
+   audit fixes (mobile nav, 404 static, reduced‑motion gate, dead‑file cleanup, 
+   form a11y, og:locale, favicons, sitemap, README updates) are preserved 
+   in the committed bb60112 → cb08df8 → main branch. */
