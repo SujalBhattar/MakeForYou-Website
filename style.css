@@ -417,3 +417,57 @@ html:not([data-scene]) .closing,[data-scene=static] .closing{min-height:0}
   .scene,.still{display:none!important}
   .button{border:1px solid ButtonText}
 }
+
+/*************
+  Set A — Reduced‑motion‑aware micro‑interactions
+  (all of these vanish when the user has prefers‑reduced‑motion: active).
+
+  .hover-lift   – subtle 2px lift on hover (nav links, service cards)
+  .glow-fade    – soft inner‑shadow fade on hover (service cards)
+  .pulse-badge  – very slow (10s) opacity pulse on CTA badges
+*************/
+
+@keyframes hover-lift { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+@keyframes glow-fade { from { box-shadow: 0 0 0 1px var(--accent); } to { box-shadow: 0 4px 12px rgba(0,0,0,0.15); } }
+@keyframes pulse-badge { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+.hover-lift { transition: transform 0.2s ease; }
+.hover-lift:hover { transform: translateY(-2px); }
+
+.glow-fade { transition: box-shadow 0.3s ease; }
+.glow-fade:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+.pulse-badge { animation: pulse-badge 10s ease-in-out infinite; }
+
+/* --- Reduced‑motion overrides (take priority) --- */
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift, .glow-fade, .pulse-badge { transition: none !important; }
+  .hover-lift:hover { transform: none !important; }
+  .glow-fade:hover { box-shadow: 0 0 0 1px var(--accent) !important; }
+  .pulse-badge { animation: none !important; }
+}
+
+/* ----- Aesthetic refinements (colour, spacing, focus) ----- */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Improve link readability without breaking layout */
+a:where(:not(.button)):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; text-decoration: underline; }
+
+/* Slightly more generous line‑height for body copy so it feels open */
+body { line-height: 1.6; }
+
+/* Slight letter‑spacing for Fraunces display to tighten the rhythm */
+ Fraunces MFY, .display-xl, .h2 { letter-spacing: -0.02em; }
+
+/* Improve the “kicker” presentation */
+.kicker { letter-spacing: 0.15em; text-transform: uppercase; font-size: var(--t-small); }
+
+/* Service card hover already covered by .glow-fade above; keep the cards’
+   background from shifting when the shadow appears */
+.service { will-change: box-shadow; transition: box-shadow 0.3s ease; }
+/************* Motion and debug ************/
+/* Enable reduced-motion globally by setting html { animation-play-state: paused; }
+   on the <html> tag.  Never do this in production: it hides bugs and breaks
+   accessibility.  This is purely a dev‑debug tool.
+*/
