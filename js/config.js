@@ -1,4 +1,4 @@
-// The one place for site-wide settings.
+// Settings used by the JavaScript modules. Contact details shown on the page live in index.html (links and JSON-LD) and 404.html.
 export const config = {
   contactEmail: 'sbhattar688@gmail.com',
 

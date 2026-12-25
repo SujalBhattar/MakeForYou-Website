@@ -2,12 +2,13 @@
    1 Tokens  2 Base  3 Shared parts  4 Header  5 Hero  6 Marquee  7 Studio  8 Services
    9 Work  10 Manifesto  11 Process  12 Contact  13 Footer  14 404  15 Motion and debug
 
-   <html data-scene> is set by js/scene-init.js and js/scene/boot.js:
+   <html data-scene> is set by js/scene-init.js and js/scene/boot.js
+   (and written directly in 404.html, which has no 3D scene):
    (none)   no JavaScript: designed still images are shown
    pending  the 3D scene is loading
    live     the 3D scene is running
-   frames   reduced motion or a very slow device: still 3D frames, no loop
-   static   no WebGL: the same still images as without JavaScript */
+   frames   a very slow device: still 3D frames, no loop
+   static   no WebGL, reduced motion, data saver or a slow connection: the same still images as without JavaScript */
 
 /* ---------- 1 Tokens ---------- */
 @font-face{font-family:"Fraunces MFY";src:url("assets/fonts/fraunces-display-normal.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
@@ -269,6 +270,7 @@ html:not([data-scene]) .menu-button{display:none}
 .form>.field:nth-child(-n+2){grid-column:auto}
 .field{display:grid;align-content:start;gap:.4rem}
 .field label{font-weight:500;transition:color var(--quick)}
+.field-hint{font-weight:400;color:var(--text-soft)}
 .field:focus-within label{color:var(--accent)}
 .field :is(input,select,textarea){width:100%;min-width:0;min-height:3.25rem;padding:.75rem .875rem;border:1.5px solid var(--field-line);border-radius:var(--r-small);background:var(--bg);font-size:1.0625rem;line-height:1.4;transition:border-color var(--quick),box-shadow var(--quick)}
 .field :is(input,select,textarea):hover{border-color:var(--accent)}

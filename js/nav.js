@@ -11,7 +11,11 @@ export function initNav() {
   };
   const isOpen = () => nav.classList.contains('open');
 
-  button.addEventListener('click', () => setOpen(!isOpen()));
+  button.addEventListener('click', () => {
+    const open = !isOpen();
+    setOpen(open);
+    if (open) links[0].focus();
+  });
   header.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
   document.addEventListener('click', (e) => { if (isOpen() && !e.target.closest('.nav,.menu-button')) setOpen(false); });
   document.addEventListener('keydown', (e) => {
