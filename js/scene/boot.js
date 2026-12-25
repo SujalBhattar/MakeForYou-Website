@@ -22,12 +22,12 @@ function canRun3D() {
 export function bootScene() {
   const root = document.documentElement;
   const setMode = (mode) => { root.dataset.scene = mode; };
-  if (!canRun3D()) { setMode('static'); return; }
+  if (!canRun3D() || reducedMotion.matches) { setMode('static'); return; }
 
   const load = async () => {
     try {
       const { startScene } = await import('./index.js');
-      await startScene({ canvas: document.getElementById('scene'), still: reducedMotion.matches, debug: params.has('debug'), setMode });
+      await startScene({ canvas: document.getElementById('scene'), debug: params.has('debug'), setMode });
     } catch (error) {
       console.warn('The 3D scene could not start, so the still images are shown instead.', error);
       setMode('static');

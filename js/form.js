@@ -4,9 +4,9 @@ const checks = {
   name: (v) => (v.length < 2 ? 'Please tell us your name.' : ''),
   email: (v) => {
     if (!v) return 'Please add your email so we can reply.';
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'That email doesn\u2019t look right. Try something like name@example.com.';
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : "That email doesn't look right. Try something like name@example.com.";
   },
-  project: (v) => (v ? '' : 'Please choose what you\u2019d like to make.'),
+  project: (v) => (v ? '' : "Please choose what you'd like to make."),
 };
 
 // Everything is built from DOM nodes, so what a visitor types is only ever treated as text.
@@ -59,16 +59,19 @@ export function initForm() {
         await navigator.clipboard.writeText(`To: ${config.contactEmail}\nSubject: ${subject}\n\n${body}`);
         copy.textContent = 'Copied';
       } catch {
-        show('error', 'We couldn\u2019t copy automatically. Please email ', emailLink(), ' directly.');
+        show('error', "We couldn't copy automatically. Please email ", emailLink(), ' directly.');
       }
     });
-    show('success', node('strong', {}, `Thank you, ${value('name')}!`),
-      ' Your email app should open with your message ready to send. Nothing happened? ', copy, ' or write to ', emailLink(), '.');
-    status.focus({ preventScroll: true });
-
     const base = `mailto:${config.contactEmail}?subject=${encodeURIComponent(subject)}`;
     const full = `${base}&body=${encodeURIComponent(body)}`;
     // Some mail apps cut off very long links; the copy button still has the whole message.
-    location.href = full.length > 1900 ? base : full;
+    const shortened = full.length > 1900;
+    show('success', node('strong', {}, `Thank you, ${value('name')}!`),
+      shortened
+        ? ' Your message is long, so only the subject was added to the draft. Use "Copy the message" to send it all. Nothing happened? '
+        : ' Your email app should open with your message ready to send. Nothing happened? ',
+      copy, ' or write to ', emailLink(), '.');
+    status.focus({ preventScroll: true });
+    location.href = shortened ? base : full;
   });
 }

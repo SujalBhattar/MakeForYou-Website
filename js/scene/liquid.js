@@ -1,16 +1,14 @@
 import * as THREE from '../../vendor/three-0.188.0/three.module.min.js';
 import { noise } from './glsl.js';
+import { palette as p } from './palette.js';
 
-// Sage ribbons that stream past the centrepiece, part around it, take on its light and ripple from the pointer.
+// Sage ribbons that stream past the centrepiece, part around it, take on its light.
 // They are drawn twice: the half behind the centrepiece before it (so the glass refracts it), the half in front after it.
-const RIPPLES = 4;
-
 const vertex = /* glsl */`
 attribute vec4 aLane;   // height, depth, half width, phase
 attribute vec2 aRibbon; // along 0..1, across -1..1
 uniform float uTime,uOrbit,uPart;
-uniform vec3 uPointer,uCamDir,uCentre;uniform float uPointerPower;
-uniform vec4 uRipples[${RIPPLES}];
+uniform vec3 uCamDir,uCentre;
 varying vec3 vN,vPos;varying vec2 vR;varying float vNear,vPhase;varying vec2 vScreen;
 ${noise}
 vec3 place(float s,float w){
@@ -29,13 +27,7 @@ vec3 place(float s,float w){
   vec3 e=vec3(1.24,1.62,1.24)*uPart;vec3 q=p/e;float l=max(length(q),.04);
   p*=pow(l*l*l+1.,.33333)/l;
   p+=uCentre;
-  // ripples
-  float push=0.;
-  float d=distance(p,uPointer);push-=uPointerPower*.34*exp(-d*d*1.6);
-  for(int i=0;i<${RIPPLES};i++){float age=uTime-uRipples[i].w;if(age<0.||age>3.5)continue;
-    float r=distance(p,uRipples[i].xyz);
-    push+=.13*sin(r*7.-age*8.)*exp(-age*1.3)*exp(-pow(r-age*1.15,2.)*2.2);}
-  return p+uCamDir*push;
+  return p;
 }
 void main(){
   float s=aRibbon.x,w=aRibbon.y;
@@ -87,9 +79,7 @@ const lanes = [
 
 export function createLiquid(tier) {
   const uniforms = {
-    uTime: { value: 0 }, uOrbit: { value: 1 }, uPart: { value: 1 }, uPointer: { value: new THREE.Vector3(0, 0, 99) }, uPointerPower: { value: 0 },
-    uCamDir: { value: new THREE.Vector3(0, 0, 1) }, uCentre: { value: new THREE.Vector3() }, uClear: { value: 0 }, uHush: { value: 0 },
-    uRipples: { value: Array.from({ length: RIPPLES }, () => new THREE.Vector4(0, 0, 0, -99)) },
+    uTime: { value: 0 }, uOrbit: { value: 1 }, uPart: { value: 1 }, uCamDir: { value: new THREE.Vector3(0, 0, 1) }, uCentre: { value: new THREE.Vector3() }, uClear: { value: 0 }, uHush: { value: 0 },
     uDeep: { value: new THREE.Color() }, uBody: { value: new THREE.Color() }, uLight: { value: new THREE.Color() }, uOpacity: { value: 1 }, uGlow: { value: 0.2 },
   };
   const layer = (side, transparent) => new THREE.ShaderMaterial({
@@ -121,20 +111,17 @@ export function createLiquid(tier) {
   };
   build(tier);
 
-  let next = 0;
   let alpha = 1;
   return {
     objects: [behind, front],
     setTier: build,
-    setTheme(p, name) {
+    paint() {
       uniforms.uDeep.value.set(p.liquidDeep); uniforms.uBody.value.set(p.liquid); uniforms.uLight.value.set(p.liquidLight);
-      alpha = p.liquidAlpha; uniforms.uGlow.value = name === 'dark' ? 0.2 : 0.1;
+      alpha = p.liquidAlpha;
     },
-    ripple(point, time) { uniforms.uRipples.value[next].set(point.x, point.y, point.z, time); next = (next + 1) % RIPPLES; },
     update(s) {
       uniforms.uTime.value = s.time; uniforms.uOrbit.value = s.orbit; uniforms.uPart.value = 1 + s.widest * 0.75;
       uniforms.uOpacity.value = alpha * s.liquid * s.presence; uniforms.uClear.value = s.clear;
-      uniforms.uPointer.value.copy(s.pointerWorld); uniforms.uPointerPower.value = s.pointerPower;
       uniforms.uCamDir.value.copy(s.camDir); uniforms.uHush.value = s.hush;
     },
     dispose() { behind.geometry.dispose(); behind.material.dispose(); front.material.dispose(); },
